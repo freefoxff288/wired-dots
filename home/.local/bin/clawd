@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Clawd — экранный питомец. clawd on | off | toggle | status
+case "${1:-toggle}" in
+  on)     systemctl --user enable --now clawd.service && echo "Clawd вышел погулять ✻" ;;
+  off)    systemctl --user disable --now clawd.service && echo "Clawd ушёл спать" ;;
+  toggle) if systemctl --user is-active -q clawd.service; then "$0" off; else "$0" on; fi ;;
+  status) systemctl --user is-active clawd.service ;;
+  *)      echo "использование: clawd on | off | toggle | status"; exit 1 ;;
+esac

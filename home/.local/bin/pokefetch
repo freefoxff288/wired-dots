@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Случайный покемон (pokemon-colorscripts) слева, характеристики системы справа (fastfetch).
+out=$(pokemon-colorscripts -r)
+export POKEMON=${out%%$'\n'*}; POKEMON=${POKEMON^}   # первая строка — имя покемона, дальше спрайт
+exec fastfetch -c "$HOME/.config/fastfetch/pokefetch.jsonc" --data-raw "${out#*$'\n'}" "$@"

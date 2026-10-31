@@ -1,0 +1,49 @@
+# Что сохраняется: пути относительно домашней папки. Строки с # — комментарии.
+# ── Plasma: цвета, эффекты, хоткеи, панель и виджеты на рабочем столе ──
+.config/kdeglobals
+.config/kwinrc
+.config/kglobalshortcutsrc
+.config/ksplashrc
+.config/kscreenlockerrc
+.config/kcminputrc
+.config/plasmarc
+.config/plasma-org.kde.plasma.desktop-appletsrc
+.local/share/color-schemes/Wired.colors
+.local/share/plasma/plasmoids
+.local/share/plasma/shells/org.d3r.wired.lock
+.local/share/plasma/look-and-feel/org.d3r.wired
+.local/share/kwin/effects/wiredglitch
+.local/share/kwin/effects/wiredminimize
+.local/share/kwin/scripts/wiredplayer
+.local/share/icons/Wired
+# ── GTK-приложения ──
+.config/gtk-3.0
+.config/gtk-4.0
+# ── терминал ──
+.zshrc
+.config/starship.toml
+.config/kitty
+.config/konsolerc
+.local/share/konsole/Wired.colorscheme
+.local/share/konsole/Wired.profile
+.config/fastfetch
+.local/bin/wiredfetch
+.local/bin/pokefetch
+# ── свои программы: Clawd, wired-feed, Wired Player ──
+.local/share/clawd
+.local/bin/clawd
+.local/bin/wired-feed
+.local/share/wired-player
+.local/bin/wired-player
+.config/systemd/user/clawd.service
+.config/systemd/user/wired-feed.service
+.config/systemd/user/wired-player.service
+.config/systemd/user/wired-player-toggle.service
+.config/systemd/user/plasma-kwin_wayland.service.d/wired-lockscreen.conf
+# ── загрузка (Plymouth + Limine), ставится отдельно через pkexec ──
+.local/share/wired-boot
+# ── обои (на них ссылаются конфиги) ──
+Загрузки/wallpaper.png
+Загрузки/Готическая синяя аниме-меланхолия.png
+Загрузки/Киберготическая алтарная тишина.png
+Изображения/wired-login.png

@@ -1,0 +1,118 @@
+# Plymouth-тема Wired: лог загрузки NAVI, крест, полоса прогресса, редкий глитч.
+Window.SetBackgroundTopColor(0.02, 0.043, 0.141);
+Window.SetBackgroundBottomColor(0.02, 0.043, 0.141);
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+# картинки нарисованы под 1440p; на экранах ниже — уменьшаем
+k = 1;
+if (H < 1200) { k = H / 1440; }
+
+fun scaled(name) {
+    img = Image(name);
+    if (k < 1) { img = img.Scale(Math.Int(img.GetWidth() * k), Math.Int(img.GetHeight() * k)); }
+    return img;
+}
+
+# лог загрузки
+NLINES = 9;
+for (i = 0; i < NLINES; i++) {
+    line_img[i] = scaled("line" + i + ".png");
+    line[i] = Sprite(line_img[i]);
+    line[i].SetX(Math.Int(64 * k));
+    line[i].SetY(Math.Int((56 + i * 40) * k));
+    line[i].SetOpacity(0);
+}
+
+# крест и надпись
+cross_img = scaled("cross.png");
+cross = Sprite(cross_img);
+cross_x = Math.Int(W / 2 - cross_img.GetWidth() / 2);
+cross.SetX(cross_x);
+cross.SetY(Math.Int(H * 0.40 - cross_img.GetHeight() / 2));
+cross.SetOpacity(0);
+
+title_img = scaled("title.png");
+title = Sprite(title_img);
+title_x = Math.Int(W / 2 - title_img.GetWidth() / 2);
+title.SetX(title_x);
+title.SetY(Math.Int(H * 0.40 + cross_img.GetHeight() / 2 + 40 * k));
+title.SetOpacity(0);
+
+# полоса прогресса
+frame_img = scaled("bar_frame.png");
+bar_frame = Sprite(frame_img);
+bar_x = Math.Int(W / 2 - frame_img.GetWidth() / 2);
+bar_y = Math.Int(H * 0.40 + cross_img.GetHeight() / 2 + 100 * k);
+bar_frame.SetPosition(bar_x, bar_y, 1);
+fill_src = scaled("bar_fill.png");
+bar = Sprite();
+bar.SetPosition(bar_x + Math.Int(2 * k), bar_y + Math.Int(2 * k), 2);
+
+progress = 0;
+t = 0;
+glitch = 0;
+
+fun boot_progress(duration, p) {
+    if (p > global.progress) { global.progress = p; }
+}
+Plymouth.SetBootProgressFunction(boot_progress);
+
+fun refresh() {
+    global.t = global.t + 1;
+    # строки лога — по одной каждые ~0.25 с
+    shown = Math.Int(t / 12);
+    for (i = 0; i < NLINES; i++) {
+        if (i < shown) { line[i].SetOpacity(1); }
+    }
+    # крест и заголовок плавно проявляются
+    a = t / 60;
+    if (a > 1) { a = 1; }
+    cross.SetOpacity(a * 0.9);
+    title.SetOpacity(a);
+    # полоса: реальный прогресс, но не меньше «времени», чтобы не стояла на нуле
+    p = progress;
+    if (t / 400 > p) { p = t / 400; }
+    if (p > 1) { p = 1; }
+    w = Math.Int(fill_src.GetWidth() * p);
+    if (w >= 1) { bar.SetImage(fill_src.Scale(w, fill_src.GetHeight())); }
+    # глитч: редкий сдвиг креста и надписи
+    if (glitch > 0) {
+        global.glitch = global.glitch - 1;
+        cross.SetX(cross_x + 8);
+        title.SetX(title_x - 6);
+    } else {
+        cross.SetX(cross_x);
+        title.SetX(title_x);
+        if (Math.Random() < 0.01) { global.glitch = 3; }
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# ── ввод пароля (например, шифрованный диск) ──
+prompt_sprite = Sprite();
+bullets_sprite = Sprite();
+fun display_normal() {
+    prompt_sprite.SetOpacity(0);
+    bullets_sprite.SetOpacity(0);
+}
+fun display_password(prompt, bullets) {
+    prompt_sprite.SetImage(Image.Text("> " + prompt, 0.56, 0.71, 0.98));
+    prompt_sprite.SetPosition(Math.Int(W / 2 - 200), bar_y + Math.Int(60 * k), 10);
+    prompt_sprite.SetOpacity(1);
+    s = "";
+    for (i = 0; i < bullets; i++) { s = s + "*"; }
+    bullets_sprite.SetImage(Image.Text(s + "_", 0.86, 0.9, 1));
+    bullets_sprite.SetPosition(Math.Int(W / 2 - 200), bar_y + Math.Int(90 * k), 10);
+    bullets_sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayNormalFunction(display_normal);
+Plymouth.SetDisplayPasswordFunction(display_password);
+
+# сообщения системы (например, «проверка диска») — внизу экрана
+msg_sprite = Sprite();
+fun message(text) {
+    msg_sprite.SetImage(Image.Text(text, 0.37, 0.47, 0.72));
+    msg_sprite.SetPosition(Math.Int(64 * k), H - Math.Int(60 * k), 10);
+}
+Plymouth.SetMessageFunction(message);

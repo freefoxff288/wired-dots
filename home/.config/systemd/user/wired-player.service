@@ -1,0 +1,4 @@
+[Unit]
+Description=Wired Player popup
+[Service]
+ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/wired-player/player.qml

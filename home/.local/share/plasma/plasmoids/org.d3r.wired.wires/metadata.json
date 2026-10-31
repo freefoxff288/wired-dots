@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "d3r"
+            }
+        ],
+        "Category": "Miscellaneous",
+        "Description": "Столбы и провода, по которым бегут импульсы сетевого трафика",
+        "FormFactors": [
+            "desktop"
+        ],
+        "Icon": "utilities-terminal",
+        "Id": "org.d3r.wired.wires",
+        "License": "GPL",
+        "Name": "Wired: провода",
+        "Version": "1.0"
+    }
+}

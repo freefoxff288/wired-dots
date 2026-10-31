@@ -1,0 +1,6 @@
+/* Wired: мелочи поверх перекраски */
+::selection { background: #3056e0; color: #e6eeff; }
+::-webkit-scrollbar-thumb { background: #16215a !important; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #3056e0 !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+:root { --virtualmenu-accent: #6898f7; --virtualmenupointer-color: #6898f7; --virtualmenu-bg: #0b1233; --virtualmenu-bg-hover: #16215a; --virtualmenu-fg: #dce6ff; }

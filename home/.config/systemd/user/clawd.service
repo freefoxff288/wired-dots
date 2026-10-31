@@ -1,0 +1,14 @@
+[Unit]
+Description=Clawd — экранный питомец
+PartOf=graphical-session.target
+After=plasma-plasmashell.service
+
+[Service]
+ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/clawd/clawd.qml
+Environment=QT_QPA_PLATFORM=wayland
+# ПКМ по Clawd завершает его штатно — не перезапускаем; падение — перезапускаем
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,97 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Wired: минималистичное приглашение в палитре темы
+format = """
+$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$rust$golang$c\
+$line_break$character"""
+right_format = "$cmd_duration$time"
+add_newline = true
+palette = 'wired'
+
+[palettes.wired]
+accent = '#6898f7'
+light = '#8eb4fb'
+text = '#c5dafd'
+dim = '#5f78b8'
+hot = '#e8607e'
+warm = '#e8c27a'
+green = '#6fcfa8'
+
+[character]
+success_symbol = '[›](bold accent)'
+error_symbol = '[›](bold hot)'
+
+# имя и хост — только по SSH
+[username]
+format = '[$user](dim)'
+show_always = false
+
+[hostname]
+ssh_only = true
+format = '[@$hostname](dim) '
+
+[directory]
+style = 'light'
+read_only = ' 󰌾'
+read_only_style = 'hot'
+truncation_length = 3
+truncation_symbol = '…/'
+format = '[$path]($style)[$read_only]($read_only_style) '
+
+[git_branch]
+symbol = ' '
+style = 'accent'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = 'warm'
+format = '[$all_status$ahead_behind]($style) '
+modified = '✚'
+staged = '●'
+untracked = '?'
+deleted = '✖'
+ahead = '⇡$count'
+behind = '⇣$count'
+diverged = '⇕'
+
+[git_state]
+style = 'hot'
+
+# версии языков — только когда реально нужны
+[python]
+symbol = ' '
+style = 'dim'
+detect_extensions = []
+detect_files = []
+format = '[$symbol$virtualenv]($style) '
+
+[nodejs]
+symbol = ' '
+style = 'dim'
+format = '[$symbol$version]($style) '
+
+[rust]
+symbol = ' '
+style = 'dim'
+format = '[$symbol$version]($style) '
+
+[golang]
+symbol = ' '
+style = 'dim'
+format = '[$symbol$version]($style) '
+
+[c]
+symbol = ' '
+style = 'dim'
+format = '[$symbol$version]($style) '
+
+[cmd_duration]
+min_time = 2000
+style = 'dim'
+format = '[$duration · ]($style)'
+
+[time]
+disabled = false
+time_format = '%H:%M'
+style = 'dim'
+format = '[$time]($style)'

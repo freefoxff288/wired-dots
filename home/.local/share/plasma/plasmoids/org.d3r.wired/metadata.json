@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "d3r"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Часы и мониторинг системы в стиле Wired",
+        "FormFactors": [
+            "desktop"
+        ],
+        "Icon": "utilities-terminal",
+        "Id": "org.d3r.wired",
+        "License": "GPL",
+        "Name": "Wired: часы и статистика",
+        "Version": "1.0"
+    }
+}

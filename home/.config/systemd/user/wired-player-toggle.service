@@ -1,0 +1,5 @@
+[Unit]
+Description=Toggle Wired Player popup
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'systemctl --user is-active -q wired-player.service && systemctl --user stop wired-player.service || systemctl --user start wired-player.service'

@@ -1,0 +1,10 @@
+[Libinput][13357][58383][GSKY RSQ-20049 Mouse]
+PointerAcceleration=-0.200
+PointerAccelerationProfile=1
+
+[Libinput][13652][62733][Compx LAMZU Pro 1K Receiver]
+PointerAcceleration=0.000
+PointerAccelerationProfile=1
+
+[Mouse]
+cursorTheme=capitaine-cursors

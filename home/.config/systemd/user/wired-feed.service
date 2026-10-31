@@ -1,0 +1,11 @@
+[Unit]
+Description=Источник данных для виджетов Wired (звук, Syncthing)
+After=pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.local/bin/wired-feed
+Restart=on-failure
+Nice=10
+
+[Install]
+WantedBy=default.target
