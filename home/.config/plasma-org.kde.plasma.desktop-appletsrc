@@ -43,7 +43,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][23][Applets][26][Configuration][General]
-launchers=applications:systemsettings.desktop,preferred://filemanager,preferred://browser,applications:org.telegram.desktop.desktop,file:///home/d3r/Рабочий стол/steam.desktop,applications:kitty.desktop,applications:nvim.desktop
+launchers=applications:systemsettings.desktop,preferred://filemanager,preferred://browser,applications:org.telegram.desktop.desktop,applications:steam.desktop,applications:kitty.desktop,applications:nvim.desktop
 
 [Containments][23][Applets][28]
 activityId=

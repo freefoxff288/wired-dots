@@ -28,6 +28,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now syncthing.service wired-feed.service clawd.service
 systemctl --user start plasma-plasmashell
 plasma-apply-colorscheme Wired || true
+python3 -I "$HOME/.local/share/wired-icons/build.py" && /usr/lib/plasma-changeicons Wired-Icons || true
 plasma-apply-cursortheme "$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme)" || true
 qdbus6 org.kde.KWin /KWin reconfigure || true
 

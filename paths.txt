@@ -16,6 +16,8 @@
 .local/share/kwin/effects/wiredminimize
 .local/share/kwin/scripts/wiredplayer
 .local/share/icons/Wired
+# иконки приложений: сборщик + свои рисунки (сама тема собирается из char-white)
+.local/share/wired-icons
 # ── GTK-приложения ──
 .config/gtk-3.0
 .config/gtk-4.0
