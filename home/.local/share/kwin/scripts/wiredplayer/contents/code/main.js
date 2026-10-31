@@ -4,4 +4,4 @@ function unit(name) {
                           "StartUnit", name, "replace");
 }
 registerShortcut("WiredPlayerToggle", "Wired Player: открыть/закрыть", "Meta+M", unit("wired-player-toggle.service"));
-registerShortcut("WiredNaviToggle", "navi: открыть/закрыть", "Meta+Space", unit("wired-navi-toggle.service"));
+registerShortcut("WiredNaviToggle", "navi: открыть/закрыть", "Alt+Space", unit("wired-navi-toggle.service"));
