@@ -9,7 +9,7 @@ Clawd на панели, всплывающий плеер Wired Player (Meta+M)
 ## Восстановление после переустановки
 
 ```sh
-git clone https://github.com/<ты>/wired-dots ~/wired-dots
+git clone https://github.com/freefoxff288/wired-dots ~/wired-dots
 ~/wired-dots/install.sh        # в обычном терминале, не через sudo
 ```
 Перед этим один раз запусти Firefox и Steam, чтобы у них появились профили. После скрипта — выйти из сеанса и войти снова.
