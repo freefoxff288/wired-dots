@@ -283,6 +283,7 @@ activate task manager entry 6=Meta+6,Meta+6,Активировать элеме�
 activate task manager entry 7=Meta+7,Meta+7,Активировать элемент панели задач 7
 activate task manager entry 8=Meta+8,Meta+8,Активировать элемент панели задач 8
 activate task manager entry 9=Meta+9,Meta+9,Активировать элемент панели задач 9
+activate widget 24=Alt+F1,none,Сделать виджет «Меню запуска приложений» активным
 clear history=none,none,Удалить журнал уведомлений
 clear-history=none,none,Очистить журнал буфера обмена
 clipboard_action=none,none,Включить или отключить автоматический показ меню действий

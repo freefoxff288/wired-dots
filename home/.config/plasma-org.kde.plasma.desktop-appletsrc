@@ -28,10 +28,13 @@ DialogWidth=720
 
 [Containments][23][Applets][24][Configuration][General]
 favoritesPortedToKAstats=true
-icon=org.cachyos.hello
+icon=wired-launcher
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
 
 [Containments][23][Applets][24][Configuration][Shortcuts]
+global=Alt+F1
+
+[Containments][23][Applets][24][Shortcuts]
 global=Alt+F1
 
 [Containments][23][Applets][26]
