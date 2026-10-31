@@ -2,10 +2,10 @@
     "KPackageStructure": "KWin/Script",
     "KPlugin": {
         "Authors": [{ "Name": "d3r" }],
-        "Description": "Meta+M — открыть/закрыть Wired Player",
+        "Description": "Meta+M — Wired Player, Meta+Space — navi",
         "Id": "wiredplayer",
         "License": "GPL",
-        "Name": "Wired Player: хоткей"
+        "Name": "Wired: хоткеи"
     },
     "X-Plasma-API": "javascript"
 }

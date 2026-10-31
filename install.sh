@@ -6,13 +6,13 @@ cd "$(dirname "$0")"
 
 echo "── 1/6 пакеты"
 paru -S --needed starship fastfetch kitty ttf-firacode-nerd syncthing layer-shell-qt \
-    imagemagick plymouth pokemon-colorscripts-git char-white capitaine-cursors millennium-bin
+    imagemagick plymouth swayidle qt6-multimedia pokemon-colorscripts-git char-white capitaine-cursors millennium-bin
 
 echo "── 2/6 файлы"
 systemctl --user stop plasma-plasmashell 2>/dev/null || true   # иначе Plasma перезапишет свои конфиги при выходе
 rsync -a home/ "$HOME/"
 ln -sfn "$HOME/.local/share/icons/Wired" "$HOME/.icons/Wired" 2>/dev/null || { mkdir -p "$HOME/.icons"; ln -sfn "$HOME/.local/share/icons/Wired" "$HOME/.icons/Wired"; }
-chmod +x "$HOME"/.local/bin/{wiredfetch,pokefetch,clawd,wired-feed,wired-player}
+chmod +x "$HOME"/.local/bin/{wiredfetch,pokefetch,clawd,wired-feed,wired-player,navi,wired-saver,wired-shutdown}
 
 # ключ Syncthing приставки для виджета-карты (не хранится в репозитории)
 cfg="$HOME/.config/wired-feed/config.json"
@@ -25,7 +25,8 @@ fi
 
 echo "── 3/6 службы"
 systemctl --user daemon-reload
-systemctl --user enable --now syncthing.service wired-feed.service clawd.service
+systemctl --user enable --now syncthing.service wired-feed.service clawd.service \
+    wired-navi.service wired-screensaver.service wired-shutdown.service
 systemctl --user start plasma-plasmashell
 plasma-apply-colorscheme Wired || true
 python3 -I "$HOME/.local/share/wired-icons/build.py" && /usr/lib/plasma-changeicons Wired-Icons || true

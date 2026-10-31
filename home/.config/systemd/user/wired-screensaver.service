@@ -1,0 +1,12 @@
+[Unit]
+Description=Wired-скринсейвер (через 5 минут бездействия)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# timeout — через сколько секунд бездействия включаться
+ExecStart=/usr/bin/swayidle timeout 300 '%h/.local/bin/wired-saver start' resume '%h/.local/bin/wired-saver stop'
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

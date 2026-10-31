@@ -4,7 +4,7 @@
 
 **Что внутри:** цветовая схема и GTK, экран блокировки и заставка загрузки Plasma, виджеты (часы, мониторинг, wires, карта сети, лог, осциллограф),
 иконки Wired Icons (char-white в градиенте палитры + свои для Claude и Obsidian), эффекты KWin (глитч открытия/закрытия, сворачивание), курсор, Plymouth + Limine, терминал (starship, kitty, Konsole, `wiredfetch`/`pokefetch` с анимированными логотипами),
-Clawd на панели, всплывающий плеер Wired Player (Meta+M), темы для YouTube в Firefox, Steam (Millennium) и Telegram.
+Clawd на панели, всплывающий плеер Wired Player (Meta+M), лаунчер navi (Meta+Space), скринсейвер через 5 минут бездействия (`wired-saver on|off|test`), эффект «выключение ЭЛТ» со звуком перед выключением ПК и экран выключения в Plymouth, темы для YouTube в Firefox, Steam (Millennium) и Telegram.
 
 ## Восстановление после переустановки
 

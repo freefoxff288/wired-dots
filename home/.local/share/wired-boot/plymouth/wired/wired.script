@@ -53,13 +53,52 @@ progress = 0;
 t = 0;
 glitch = 0;
 
+# ── выключение / перезагрузка: вместо лога загрузки — «отключение от Wired» ──
+mode = Plymouth.GetMode();
+off = 0;
+if (mode == "shutdown" || mode == "reboot") { off = 1; }
+if (off) {
+    pre = "off";
+    if (mode == "reboot") { pre = "rb"; }
+    bye0_img = scaled(pre + "0.png");
+    bye1_img = scaled(pre + "1.png");
+    cur_img = scaled("cur.png");
+    bye_y = Math.Int(H * 0.40 + cross_img.GetHeight() / 2 + 40 * k);
+    bye0 = Sprite(bye0_img);
+    bye0_x = Math.Int(W / 2 - (bye0_img.GetWidth() + cur_img.GetWidth()) / 2);
+    bye0.SetPosition(bye0_x, bye_y, 5);
+    bye0.SetOpacity(0);
+    cur = Sprite(cur_img);
+    cur.SetPosition(bye0_x + bye0_img.GetWidth(), bye_y, 5);
+    cur.SetOpacity(0);
+    bye1 = Sprite(bye1_img);
+    bye1.SetPosition(Math.Int(W / 2 - bye1_img.GetWidth() / 2), bye_y + Math.Int(60 * k), 5);
+    bye1.SetOpacity(0);
+    bar_frame.SetOpacity(0);
+}
+
 fun boot_progress(duration, p) {
     if (p > global.progress) { global.progress = p; }
 }
 Plymouth.SetBootProgressFunction(boot_progress);
 
+fun refresh_off() {
+    # крест тусклый, надписи проявляются, курсор мигает
+    a = t / 40;
+    if (a > 1) { a = 1; }
+    cross.SetOpacity(a * 0.35);
+    bye0.SetOpacity(a);
+    b = (t - 30) / 40;
+    if (b < 0) { b = 0; }
+    if (b > 1) { b = 1; }
+    bye1.SetOpacity(b * 0.9);
+    n = Math.Int(t / 25);
+    if (n - Math.Int(n / 2) * 2 == 0) { cur.SetOpacity(a); } else { cur.SetOpacity(0); }
+}
+
 fun refresh() {
     global.t = global.t + 1;
+    if (off) { refresh_off(); return; }
     # строки лога — по одной каждые ~0.25 с
     shown = Math.Int(t / 12);
     for (i = 0; i < NLINES; i++) {

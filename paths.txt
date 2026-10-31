@@ -42,6 +42,17 @@
 .config/systemd/user/wired-player.service
 .config/systemd/user/wired-player-toggle.service
 .config/systemd/user/plasma-kwin_wayland.service.d/wired-lockscreen.conf
+# navi (Meta+Space), скринсейвер, эффект выключения ЭЛТ
+.local/share/wired-navi
+.local/bin/navi
+.config/systemd/user/wired-navi.service
+.config/systemd/user/wired-navi-toggle.service
+.local/share/wired-saver
+.local/bin/wired-saver
+.config/systemd/user/wired-screensaver.service
+.local/share/wired-shutdown
+.local/bin/wired-shutdown
+.config/systemd/user/wired-shutdown.service
 # ── загрузка (Plymouth + Limine), ставится отдельно через pkexec ──
 .local/share/wired-boot
 # ── обои (на них ссылаются конфиги) ──
