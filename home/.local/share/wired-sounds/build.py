@@ -70,6 +70,8 @@ def error():      # глитч-гудение вниз + обрывки стат
 def device_in():  return mix((0, crush(tone(300, 0.18, f2=2400, d=4, wave_="tri"))), (0.18, crush(tone(2400, 0.08, d=25, wave_="square", amp=0.6))))
 def device_out(): return crush(tone(2400, 0.22, f2=260, d=6, wave_="tri"))
 def success():    return mix(*[(i * 0.075, tone(f, 0.22 if i == 2 else 0.12, d=9, amp=0.8)) for i, f in enumerate((1046, 1318, 1568))])
+def shutter():    # щелчок + рваная статика
+    return mix((0, crush(noise(0.05, d=60, amp=1.0), 3)), (0.04, crush(tone(3200, 0.06, f2=600, d=30, wave_="square", amp=0.7), 4)), (0.09, crush(noise(0.12, d=25, amp=0.5, sparse=0.5), 3)))
 def tick():       return tone(1800, 0.025, d=120, amp=0.6)
 def bell():       return echo(tone(1568, 0.12, d=25, wave_="tri"), delay=0.07, fb=0.3, times=2)
 def trash():      return crush(noise(0.35, d=9, amp=1.0, sparse=0.3), 3)
@@ -104,6 +106,7 @@ SOUNDS = {
     tick: ["audio-volume-change", "button-pressed-modifier", "completion-rotation"],
     bell: ["bell", "bell-window-system"],
     trash: ["trash-empty"],
+    shutter: ["screen-capture", "camera-shutter"],
     low_batt: ["battery-low"],
     ring: ["phone-incoming-call", "alarm-clock-elapsed"],
     login: ["desktop-login", "theme-demo"],

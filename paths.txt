@@ -67,3 +67,6 @@
 .local/share/wired-trail
 .local/bin/wired-trail
 .config/systemd/user/wired-trail.service
+.local/share/wired-events
+.local/bin/wired-events
+.config/systemd/user/wired-events.service
