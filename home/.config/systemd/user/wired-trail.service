@@ -1,0 +1,11 @@
+[Unit]
+Description=Wired: шлейф курсора
+PartOf=graphical-session.target
+After=graphical-session.target wired-feed.service
+
+[Service]
+ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/wired-trail/trail.qml
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

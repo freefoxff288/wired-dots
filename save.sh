@@ -14,7 +14,7 @@ done
 
 # Firefox: папка профиля после переустановки будет другой, поэтому храним отдельно
 ff=$(ls -d "$HOME"/.config/mozilla/firefox/*.default-release 2>/dev/null | head -1 || true)
-[ -n "$ff" ] && cp "$ff/chrome/userContent.css" extras/firefox/
+[ -n "$ff" ] && cp "$ff/chrome/userContent.css" "$ff/chrome/userChrome.css" extras/firefox/
 # Steam (Millennium)
 [ -d "$HOME/.local/share/Steam/millennium/themes/wired" ] && rsync -a --delete "$HOME/.local/share/Steam/millennium/themes/wired/" extras/steam/wired/
 # Telegram — тема импортируется вручную

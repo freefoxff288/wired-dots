@@ -1,6 +1,6 @@
 "use strict";
 // Wired: открытие окна — «подключение сигнала» (вспышка, из ч/б в цвет, рывки помехи),
-// закрытие — «выключение ЭЛТ» (схлопывание в светящуюся полоску).
+// закрытие — «послесвечение» (бледный призрак окна), затем «выключение ЭЛТ» (схлопывание в полоску).
 // Какие окна анимировать — та же логика, что у встроенного эффекта Scale.
 
 const blacklist = {
@@ -54,13 +54,15 @@ effects.windowClosed.connect(w => {
     if (w.wiredIn) { cancel(w.wiredIn); delete w.wiredIn; }
     forceRoles(w, true);
     const t = animationTime(1);
+    // сначала «послесвечение люминофора»: бледный полупрозрачный призрак окна, потом схлопывание как у ЭЛТ
     w.wiredOut = animate({
         window: w,
         animations: [
-            { type: Effect.Scale,      to: { value1: 1.04, value2: 0.0 }, duration: 210 * t, curve: QEasingCurve.InCubic },
-            { type: Effect.Brightness, to: 3.0, duration: 200 * t, curve: QEasingCurve.InQuad },
-            { type: Effect.Saturation, to: 0.2, duration: 200 * t },
-            { type: Effect.Opacity,    to: 0,   duration: 230 * t, curve: QEasingCurve.InExpo }
+            { type: Effect.Saturation, to: 0.0, duration: 380 * t, curve: QEasingCurve.OutExpo },
+            { type: Effect.Opacity,    to: 0.5, duration: 380 * t, curve: QEasingCurve.OutExpo },
+            { type: Effect.Brightness, to: 3.0, duration: 380 * t, curve: QEasingCurve.InQuad },
+            { type: Effect.Scale,      to: { value1: 1.04, value2: 0.0 }, duration: 230 * t, delay: 150 * t, curve: QEasingCurve.InCubic },
+            { type: Effect.Opacity,    to: 0,   duration: 380 * t, curve: QEasingCurve.InExpo }
         ]
     });
 });

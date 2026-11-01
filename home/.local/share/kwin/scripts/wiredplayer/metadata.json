@@ -2,7 +2,7 @@
     "KPackageStructure": "KWin/Script",
     "KPlugin": {
         "Authors": [{ "Name": "d3r" }],
-        "Description": "Meta+M — Wired Player, Alt+Space — navi",
+        "Description": "Meta+M — Wired Player, Alt+Space — navi; курсор → wired-feed",
         "Id": "wiredplayer",
         "License": "GPL",
         "Name": "Wired: хоткеи"

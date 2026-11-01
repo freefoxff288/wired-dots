@@ -5,3 +5,17 @@ function unit(name) {
 }
 registerShortcut("WiredPlayerToggle", "Wired Player: открыть/закрыть", "Meta+M", unit("wired-player-toggle.service"));
 registerShortcut("WiredNaviToggle", "navi: открыть/закрыть", "Alt+Space", unit("wired-navi-toggle.service"));
+
+// Курсор → wired-feed (глаз на панели и шлейф курсора): клиенты Wayland не знают, где курсор, а KWin знает.
+// Шлём не чаще ~30 раз в секунду и только если курсор сдвинулся.
+let cursorDirty = true;
+workspace.cursorPosChanged.connect(() => { cursorDirty = true; });
+const cursorTick = new QTimer();
+cursorTick.interval = 33;
+cursorTick.timeout.connect(() => {
+    if (!cursorDirty) return;
+    cursorDirty = false;
+    const p = workspace.cursorPos;
+    callDBus("org.d3r.Wired", "/cursor", "org.d3r.Wired", "Set", Math.round(p.x), Math.round(p.y));
+});
+cursorTick.start();

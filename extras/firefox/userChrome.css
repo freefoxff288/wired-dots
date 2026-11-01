@@ -1,0 +1,40 @@
+/* Wired: интерфейс Firefox в палитре Lain. Отключить — удалить файл и перезапустить Firefox. */
+:root {
+  --wd-bg: #050b24; --wd-win: #0b1233; --wd-head: #0e1640; --wd-btn: #16215a;
+  --wd-text: #c5dafd; --wd-dim: #5f78b8; --wd-acc: #6898f7; --wd-sel: #3056e0;
+
+  --lwt-accent-color: var(--wd-bg) !important;
+  --lwt-text-color: var(--wd-text) !important;
+  --toolbar-bgcolor: var(--wd-win) !important;
+  --toolbar-color: var(--wd-text) !important;
+  --toolbar-field-background-color: var(--wd-bg) !important;
+  --toolbar-field-focus-background-color: var(--wd-bg) !important;
+  --toolbar-field-color: var(--wd-text) !important;
+  --toolbar-field-focus-color: var(--wd-text) !important;
+  --toolbar-field-border-color: var(--wd-btn) !important;
+  --toolbar-field-focus-border-color: var(--wd-acc) !important;
+  --toolbarbutton-hover-background: var(--wd-btn) !important;
+  --toolbarbutton-active-background: var(--wd-sel) !important;
+  --tab-selected-bgcolor: var(--wd-head) !important;
+  --tab-selected-textcolor: var(--wd-text) !important;
+  --tab-hover-background-color: var(--wd-btn) !important;
+  --focus-outline-color: var(--wd-acc) !important;
+  --urlbarView-highlight-background: var(--wd-sel) !important;
+  --urlbarView-highlight-color: #fff !important;
+  --arrowpanel-background: var(--wd-win) !important;
+  --arrowpanel-color: var(--wd-text) !important;
+  --arrowpanel-border-color: var(--wd-btn) !important;
+  --panel-separator-color: var(--wd-btn) !important;
+  --button-hover-bgcolor: var(--wd-btn) !important;
+  --sidebar-background-color: var(--wd-win) !important;
+  --sidebar-text-color: var(--wd-text) !important;
+  --chrome-content-separator-color: var(--wd-btn) !important;
+}
+#navigator-toolbox { background: var(--wd-bg) !important; border-bottom: 1px solid var(--wd-btn) !important; }
+.tab-background[selected] { box-shadow: inset 0 -2px 0 var(--wd-acc) !important; }
+.tab-label { font-family: "FiraCode Nerd Font Mono", monospace !important; }
+#urlbar-input, .urlbarView { font-family: "FiraCode Nerd Font Mono", monospace !important; }
+#urlbar[focused] > #urlbar-background { box-shadow: 0 0 0 1px var(--wd-acc), 0 0 12px rgba(104,152,247,.35) !important; }
+menupopup { --panel-background: var(--wd-win) !important; --panel-color: var(--wd-text) !important;
+            --panel-border-color: var(--wd-btn) !important; }
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] { background: var(--wd-sel) !important; color: #fff !important; }

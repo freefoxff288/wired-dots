@@ -64,3 +64,6 @@
 Загрузки/Готическая синяя аниме-меланхолия.png
 Загрузки/Киберготическая алтарная тишина.png
 Изображения/wired-login.png
+.local/share/wired-trail
+.local/bin/wired-trail
+.config/systemd/user/wired-trail.service

@@ -161,8 +161,12 @@ plugin=org.kde.plasma.marginsseparator
 DialogHeight=630
 DialogWidth=810
 
+[Containments][23][Applets][66]
+immutability=1
+plugin=org.d3r.wired.eye
+
 [Containments][23][General]
-AppletOrder=24;64;26;65;28;38;39
+AppletOrder=24;64;26;65;66;28;38;39
 
 [Containments][4][Wallpaper][org.kde.image][General]
 Image=/usr/share/wallpapers/cachyos-wallpapers/north.png
@@ -201,9 +205,9 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][43][General]
-changedPositions={"desktop:/org.telegram.desktop.desktop":["3440x1440,1080x1920","1","0"],"desktop:/starship.toml":["3440x1440,1080x1920","0","1"]}
+changedPositions={"desktop:/org.telegram.desktop.desktop":["1080x1920,3440x1440","1","0"],"desktop:/starship.toml":["1080x1920,3440x1440","0","1"]}
 lastResolution=3440x1440
-positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/steam.desktop","0","0","desktop:/org.telegram.desktop.desktop","1","0","desktop:/starship.toml","0","1"]}
+positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0","desktop:/starship.toml","0","1"]}
 sortMode=-1
 
 [Containments][43][Wallpaper][org.d3r.wiredlive][General]

@@ -26,7 +26,7 @@ fi
 echo "── 3/6 службы"
 systemctl --user daemon-reload
 systemctl --user enable --now syncthing.service wired-feed.service clawd.service \
-    wired-navi.service wired-screensaver.service wired-shutdown.service
+    wired-navi.service wired-screensaver.service wired-shutdown.service wired-trail.service
 systemctl --user start plasma-plasmashell
 plasma-apply-colorscheme Wired || true
 python3 -I "$HOME/.local/share/wired-sounds/build.py" || true
@@ -37,7 +37,7 @@ qdbus6 org.kde.KWin /KWin reconfigure || true
 echo "── 4/6 Firefox"
 ff=$(ls -d "$HOME"/.config/mozilla/firefox/*.default-release 2>/dev/null | head -1 || true)
 if [ -n "$ff" ]; then
-    mkdir -p "$ff/chrome" && cp extras/firefox/userContent.css "$ff/chrome/"
+    mkdir -p "$ff/chrome" && cp extras/firefox/userContent.css extras/firefox/userChrome.css "$ff/chrome/"
     grep -q legacyUserProfileCustomizations "$ff/user.js" 2>/dev/null || \
         echo 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' >> "$ff/user.js"
 else echo "профиль Firefox не найден — запусти Firefox один раз и повтори скрипт"; fi

@@ -1,6 +1,13 @@
 [Desktops]
 Id_1=15fdb24e-d255-496e-b863-5d90667be714
-Number=1
+Id_2=0111e3a9-5552-4ea0-85a7-78b96e94bda4
+Id_3=53be6fe0-daf0-4559-81ad-2efce14bba86
+Id_4=9683d6f6-34fa-4df5-a3e8-c8dbdfebdfaf
+Name_1=LAYER:01 WEIRD
+Name_2=LAYER:02 GIRLS
+Name_3=LAYER:03 PSYCHE
+Name_4=LAYER:04 RELIGION
+Number=4
 Rows=1
 
 [Effect-shakecursor]
@@ -10,6 +17,7 @@ Magnification=10
 MoveResize=95
 
 [Plugins]
+desktopchangeosdEnabled=true
 magiclampEnabled=false
 scaleEnabled=false
 shakecursorEnabled=false
@@ -22,6 +30,10 @@ wirednotifyEnabled=true
 wiredplayerEnabled=true
 wobblywindowsEnabled=true
 
+[Tiling][0111e3a9-5552-4ea0-85a7-78b96e94bda4][4f988e71-b8f6-4d27-bc4c-ca8eb8700576]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][15fdb24e-d255-496e-b863-5d90667be714][]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -31,6 +43,14 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][15fdb24e-d255-496e-b863-5d90667be714][80969117-d2d3-41b2-98d0-d6d623808e45]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][53be6fe0-daf0-4559-81ad-2efce14bba86][4f988e71-b8f6-4d27-bc4c-ca8eb8700576]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][9683d6f6-34fa-4df5-a3e8-c8dbdfebdfaf][4f988e71-b8f6-4d27-bc4c-ca8eb8700576]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
