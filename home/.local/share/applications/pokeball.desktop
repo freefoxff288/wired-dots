@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Покебол
+Comment=Случайный покемон по клику, есть шанс на шайни
+Exec=/home/d3r/.local/bin/pokeball
+Icon=/home/d3r/.local/share/pokeball/pokeball.svg
+Categories=Game;
