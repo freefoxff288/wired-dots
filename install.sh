@@ -40,6 +40,8 @@ if [ -n "$ff" ]; then
     mkdir -p "$ff/chrome" && cp extras/firefox/userContent.css extras/firefox/userChrome.css "$ff/chrome/"
     grep -q legacyUserProfileCustomizations "$ff/user.js" 2>/dev/null || \
         echo 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' >> "$ff/user.js"
+    grep -q general.autoScroll "$ff/user.js" 2>/dev/null || \
+        echo 'user_pref("general.autoScroll", true);' >> "$ff/user.js"
 else echo "профиль Firefox не найден — запусти Firefox один раз и повтори скрипт"; fi
 
 echo "── 5/6 Steam"
