@@ -20,11 +20,12 @@ PlasmoidItem {
     fullRepresentation: Item {
         Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2
         Layout.minimumWidth: Layout.preferredWidth
-        Kirigami.Icon {   // та же иконка из темы и тот же размер, что у значков трея
+        Kirigami.Icon {   // размер как у значков трея
             anchors.centerIn: parent
             width: Kirigami.Units.iconSizes.smallMedium; height: width
             active: ma.containsMouse
-            source: AudioIcon.forVolume(Math.round(root.frac * 100), root.muted, "audio-volume")
+            // свои иконки Wired (../icons/make.py): динамик + осциллограмма
+            source: Qt.resolvedUrl("../icons/" + (root.muted || root.frac === 0 ? "muted" : root.frac < 0.34 ? "low" : root.frac < 0.67 ? "medium" : "high") + ".svg")
         }
         MouseArea {
             id: ma
