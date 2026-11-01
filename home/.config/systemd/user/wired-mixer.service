@@ -1,0 +1,4 @@
+[Unit]
+Description=Wired Mixer popup
+[Service]
+ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/wired-mixer/mixer.qml

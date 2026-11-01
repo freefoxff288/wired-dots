@@ -199,6 +199,7 @@ Window to Screen 4=none,none,Переместить окно на экран 4
 Window to Screen 5=none,none,Переместить окно на экран 5
 Window to Screen 6=none,none,Переместить окно на экран 6
 Window to Screen 7=none,none,Переместить окно на экран 7
+WiredMixerToggle=Meta+S,none,Wired Mixer: звук и устройства
 WiredNaviToggle=Alt+Space,none,navi: открыть/закрыть
 WiredPlayerToggle=Meta+M,none,Wired Player: открыть/закрыть
 _k_friendly_name=KWin

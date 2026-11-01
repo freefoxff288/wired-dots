@@ -1,0 +1,5 @@
+[Unit]
+Description=Toggle Wired Mixer popup
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'systemctl --user is-active -q wired-mixer.service && systemctl --user stop wired-mixer.service || systemctl --user start wired-mixer.service'

@@ -5,6 +5,7 @@ function unit(name) {
 }
 registerShortcut("WiredPlayerToggle", "Wired Player: открыть/закрыть", "Meta+M", unit("wired-player-toggle.service"));
 registerShortcut("WiredNaviToggle", "navi: открыть/закрыть", "Alt+Space", unit("wired-navi-toggle.service"));
+registerShortcut("WiredMixerToggle", "Wired Mixer: звук и устройства", "Meta+S", unit("wired-mixer-toggle.service"));
 
 // Курсор → wired-feed (глаз на панели и шлейф курсора): клиенты Wayland не знают, где курсор, а KWin знает.
 // Шлём не чаще ~30 раз в секунду и только если курсор сдвинулся.

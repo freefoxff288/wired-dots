@@ -70,3 +70,6 @@
 .local/share/wired-events
 .local/bin/wired-events
 .config/systemd/user/wired-events.service
+.local/share/wired-mixer
+.config/systemd/user/wired-mixer.service
+.config/systemd/user/wired-mixer-toggle.service
