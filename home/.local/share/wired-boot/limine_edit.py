@@ -7,7 +7,13 @@ OPTS = {
     "wallpaper": "boot():/wired-boot.png",
     "wallpaper_style": "stretched",
     "backdrop": "050b24",
-    "term_background": "68050b24",
+    "term_background": "ff050b24",      # текст без подложки — контраст даёт стеклянная панель на фоне
+    "term_margin": "64",
+    "term_margin_gradient": "0",
+    "term_font_scale": "2x2",
+    "interface_resolution": "3440x1440",
+    "interface_help_color": "5f78b8",
+    "interface_help_color_bright": "8eb4fb",
     "term_foreground": "c5dafd",
     "term_background_bright": "0c1438",
     "term_foreground_bright": "e8f0ff",
@@ -20,7 +26,7 @@ head, rest = lines[:first_entry], lines[first_entry:]
 def key(l):
     s = l.strip().lstrip("#").strip()
     return s.split(":", 1)[0].strip().lower() if ":" in s else None
-head = [l for l in head if key(l) not in OPTS]
+head = [l for l in head if key(l) not in OPTS and l.strip() != "# --- Wired theme ---"]
 while head and head[-1].strip() == "":
     head.pop()
 block = ["", "# --- Wired theme ---"] + [f"{k}: {v}" for k, v in OPTS.items()] + [""]

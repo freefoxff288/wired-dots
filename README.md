@@ -3,7 +3,7 @@
 Тема рабочего стола в стиле *Serial Experiments Lain* для CachyOS + KDE Plasma 6 (Wayland).
 
 **Что внутри:** цветовая схема и GTK, экран блокировки и заставка загрузки Plasma, виджеты (часы, мониторинг, wires, карта сети, лог, осциллограф),
-иконки Wired Icons (char-white в градиенте палитры + свои для Claude и Obsidian), эффекты KWin (глитч открытия/закрытия, сворачивание), курсор, Plymouth + Limine, терминал (starship, kitty, Konsole, `wiredfetch`/`pokefetch` с анимированными логотипами),
+иконки Wired Icons (char-white в градиенте палитры + свои для Claude и Obsidian), живые обои Wired Live (шейдер: зерно, развёртка, мигание проводов, глитч), звуковая тема wired, Wired-уведомления (эффект KWin), фон меню Limine со стеклянной панелью, эффекты KWin (глитч открытия/закрытия, сворачивание), курсор, Plymouth + Limine, терминал (starship, kitty, Konsole, `wiredfetch`/`pokefetch` с анимированными логотипами),
 Clawd на панели, всплывающий плеер Wired Player (Meta+M), лаунчер navi (Alt+Space), скринсейвер через 5 минут бездействия (`wired-saver on|off|test`), эффект «выключение ЭЛТ» со звуком перед выключением ПК и экран выключения в Plymouth, темы для YouTube в Firefox, Steam (Millennium) и Telegram.
 
 ## Восстановление после переустановки

@@ -178,7 +178,7 @@ immutability=1
 lastScreen=0
 location=0
 plugin=org.kde.plasma.folder
-wallpaperplugin=org.kde.image
+wallpaperplugin=org.d3r.wiredlive
 
 [Containments][43][Applets][50]
 immutability=1
@@ -201,10 +201,13 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][43][General]
-changedPositions={"desktop:/org.telegram.desktop.desktop":["3440x1440,1080x1920","1","0"],"desktop:/starship.toml":["3440x1440,1080x1920","0","1"]}
+changedPositions={"desktop:/org.telegram.desktop.desktop":["1080x1920,3440x1440","1","0"],"desktop:/starship.toml":["1080x1920,3440x1440","0","1"]}
 lastResolution=3440x1440
 positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0","desktop:/starship.toml","0","1"]}
 sortMode=-1
+
+[Containments][43][Wallpaper][org.d3r.wiredlive][General]
+Image=file:///home/d3r/Загрузки/Готическая синяя аниме-меланхолия.png
 
 [Containments][43][Wallpaper][org.kde.image][General]
 Image=file:///home/d3r/Загрузки/Готическая синяя аниме-меланхолия.png

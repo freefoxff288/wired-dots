@@ -14,9 +14,11 @@ magiclampEnabled=false
 scaleEnabled=false
 shakecursorEnabled=false
 sheetEnabled=true
+slidingnotificationsEnabled=false
 squashEnabled=false
 wiredglitchEnabled=true
 wiredminimizeEnabled=true
+wirednotifyEnabled=true
 wiredplayerEnabled=true
 wobblywindowsEnabled=true
 

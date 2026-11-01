@@ -164,6 +164,9 @@ Sort reversed=false
 Speedbar Width=201
 View Style=DetailTree
 
+[Sounds]
+Theme=wired
+
 [WM]
 activeBackground=14,22,64
 activeBlend=14,22,64

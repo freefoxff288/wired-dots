@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Category": "Appearance",
+        "Description": "Уведомления появляются вспышкой из полоски с помехой и гаснут, как ЭЛТ",
+        "EnabledByDefault": false,
+        "Icon": "preferences-desktop-notification-bell",
+        "Id": "wirednotify",
+        "License": "GPL",
+        "Name": "Wired: уведомления"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript"
+}

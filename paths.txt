@@ -14,10 +14,14 @@
 .local/share/plasma/look-and-feel/org.d3r.wired
 .local/share/kwin/effects/wiredglitch
 .local/share/kwin/effects/wiredminimize
+.local/share/kwin/effects/wirednotify
+.local/share/plasma/wallpapers/org.d3r.wiredlive
 .local/share/kwin/scripts/wiredplayer
 .local/share/icons/Wired
 # иконки приложений: сборщик + свои рисунки (сама тема собирается из char-white)
 .local/share/wired-icons
+# звуковая тема: генератор (сами звуки собираются им)
+.local/share/wired-sounds
 # ── GTK-приложения ──
 .config/gtk-3.0
 .config/gtk-4.0
