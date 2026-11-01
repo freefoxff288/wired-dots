@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Wired Browser
+GenericName=Веб-браузер
+Comment=Браузер на Chromium в стиле Wired
+Exec=/home/d3r/.local/bin/wired-browser %u
+Icon=/home/d3r/.local/share/wired-browser/icon.svg
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=false

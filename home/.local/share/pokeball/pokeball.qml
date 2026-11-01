@@ -11,7 +11,7 @@ Window {
     color: "#0b1233"
 
     readonly property string base: "file:///usr/local/opt/pokemon-colorscripts/"
-    readonly property int shinyOdds: 100
+    readonly property int shinyOdds: 2
     property var names: []
     property string state_: "ball"        // ball → shake → out
     property string mon: ""

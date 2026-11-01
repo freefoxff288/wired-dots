@@ -76,3 +76,7 @@
 .local/share/pokeball
 .local/bin/pokeball
 .local/share/applications/pokeball.desktop
+.local/share/wired-browser
+.local/bin/wired-browser
+.local/share/applications/wired-browser.desktop
+.config/kwinrulesrc

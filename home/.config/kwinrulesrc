@@ -1,0 +1,40 @@
+[7da6f8cd-0a03-40bc-8660-31a8af7ddf46]
+Description=Параметры окна для kitty
+size=1000,1000
+sizerule=3
+title=d3r@pcd3r:~
+titlematch=1
+types=1
+wmclass=kitty
+wmclassmatch=1
+
+[99b304b4-8bd8-494d-aa13-34d0f6fc988a]
+Description=Параметры окна для org.kde.konsole
+size=1000,600
+sizerule=3
+title=~ : fish — Konsole
+types=1
+wmclass=konsole org.kde.konsole
+wmclasscomplete=true
+wmclassmatch=1
+
+[wired-browser-icon]
+Description=Wired Browser: значок
+desktopfile=wired-browser
+desktopfilerule=2
+title=.*Wired$
+titlematch=3
+wmclass=org.qt-project.qml
+wmclassmatch=1
+
+[pokeball-icon]
+Description=Покебол: значок
+desktopfile=pokeball
+desktopfilerule=2
+title=^Покебол$
+titlematch=3
+wmclass=org.qt-project.qml
+wmclassmatch=1
+
+[General]
+Order=7da6f8cd-0a03-40bc-8660-31a8af7ddf46,99b304b4-8bd8-494d-aa13-34d0f6fc988a,wired-browser-icon,pokeball-icon

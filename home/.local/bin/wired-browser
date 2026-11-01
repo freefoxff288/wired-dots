@@ -1,0 +1,3 @@
+#!/bin/sh
+# Wired Browser (QtWebEngine = Chromium). wired-browser [адрес]
+exec /usr/lib/qt6/bin/qml "$HOME/.local/share/wired-browser/browser.qml" -- "$@"
