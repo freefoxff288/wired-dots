@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as P5
 import org.kde.plasma.private.volume
 
@@ -17,18 +18,13 @@ PlasmoidItem {
     P5.DataSource { id: exec; engine: "executable"; onNewData: (src) => disconnectSource(src) }
 
     fullRepresentation: Item {
-        Layout.preferredWidth: 30
-        Layout.minimumWidth: 30
-        Text {
+        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2
+        Layout.minimumWidth: Layout.preferredWidth
+        Kirigami.Icon {   // та же иконка из темы и тот же размер, что у значков трея
             anchors.centerIn: parent
-            font.family: "FiraCode Nerd Font Mono"; font.pixelSize: 20
-            color: root.muted ? "#e8607e" : ma.containsMouse ? "#8eb4fb" : "#c5dafd"
-            text: root.muted ? "󰝟" : root.frac > 0.5 ? "󰕾" : root.frac > 0 ? "󰖀" : "󰕿"
-        }
-        Rectangle {   // тонкая полоска уровня под значком
-            anchors.bottom: parent.bottom; anchors.bottomMargin: 6; x: 5
-            width: (parent.width - 10) * root.frac; height: 2; radius: 1
-            color: root.muted ? "#3a4f8c" : "#6898f7"
+            width: Kirigami.Units.iconSizes.smallMedium; height: width
+            active: ma.containsMouse
+            source: AudioIcon.forVolume(Math.round(root.frac * 100), root.muted, "audio-volume")
         }
         MouseArea {
             id: ma
