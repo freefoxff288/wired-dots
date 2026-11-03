@@ -155,7 +155,7 @@ Window {
     Shortcut { sequence: "Ctrl+Shift+Tab"; onActivated: win.go((win.curIndex + tabs.count - 1) % tabs.count) }
     Repeater { model: 9; Item { required property int index; Shortcut { sequence: "Alt+" + (index + 1); onActivated: win.go(index) } } }
     Shortcut { sequence: "Ctrl+Shift+C"; onActivated: win.cur.term.copyClipboard() }
-    Shortcut { sequence: "Ctrl+Shift+V"; onActivated: win.cur.term.pasteClipboard() }
+    Shortcut { sequences: ["Ctrl+Shift+V", "Ctrl+V"]; onActivated: win.cur.term.pasteClipboard() }
     Shortcut { sequences: ["Ctrl+Shift+=", "Ctrl+Shift++"]; onActivated: cfg.fontSize = Math.min(32, cfg.fontSize + 1) }
     Shortcut { sequence: "Ctrl+Shift+-"; onActivated: cfg.fontSize = Math.max(8, cfg.fontSize - 1) }
     Shortcut { sequence: "Ctrl+Shift+0"; onActivated: cfg.fontSize = 15 }
