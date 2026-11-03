@@ -9,7 +9,7 @@ import QtQuick.Window
 import QtQuick.Dialogs
 import QtCore
 import QMLTermWidget
-import "../wired-themes/themes.js" as T
+import "themes.js" as T   // у Wired-рабочего стола — ссылка на общий ~/.local/share/wired-themes/themes.js
 
 Window {
     id: win
@@ -433,7 +433,7 @@ Window {
         id: shot; property string file; property var acts: []; interval: 2500
         readonly property var actions: ({ settings: () => setMenu.open = true, theme: () => themeMenu.open = true, help: () => help.open = true,
             find: () => { findBar.show(true); findField.input.text = "sum"; }, run: () => win.run(false), term: () => termPanel.open = true,
-            newproj: () => newProj.show("cpp"), complete: () => { win.curEd.gotoLine(4, 9); win.curEd.maybeComplete(true); }, quick: () => win.quickOpen(), menu: () => win.treeMenu(cfg.project, true, Qt.point(80, 120)) })
+            newproj: () => newProj.show("cpp"), complete: () => { win.curEd.gotoLine(4, 999); win.curEd.maybeComplete(true); }, quick: () => win.quickOpen(), menu: () => win.treeMenu(cfg.project, true, Qt.point(80, 120)) })
         onTriggered: {
             if (acts.length) { for (const a of acts) actions[a](); acts = []; interval = 3500; start(); return; }
             body.grabToImage(r => { r.saveToFile(file); Qt.quit(); });

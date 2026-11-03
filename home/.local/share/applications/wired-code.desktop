@@ -2,7 +2,9 @@
 Type=Application
 Name=Wired Code
 GenericName=Редактор кода
+GenericName[en]=Code Editor
 Comment=Редактор кода в стиле Wired: C++ и Python
+Comment[en]=Wired-styled code editor for C++ and Python
 Exec=/home/d3r/.local/bin/wired-code %F
 Icon=/home/d3r/.local/share/wired-code/icon.svg
 Categories=Development;IDE;TextEditor;
