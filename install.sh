@@ -26,7 +26,7 @@ fi
 echo "── 3/6 службы"
 systemctl --user daemon-reload
 systemctl --user enable --now syncthing.service wired-feed.service clawd.service \
-    wired-navi.service wired-screensaver.service wired-shutdown.service wired-trail.service wired-events.service
+    wired-navi.service wired-screensaver.service wired-shutdown.service wired-trail.service wired-events.service wired-term-drop.service wired-theme.path
 systemctl --user start plasma-plasmashell
 plasma-apply-colorscheme Wired || true
 python3 -I "$HOME/.local/share/wired-sounds/build.py" || true

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Wired Term
+GenericName=Терминал
+Comment=Терминал в стиле Wired
+Exec=/home/d3r/.local/bin/wired-term
+Icon=utilities-terminal
+Categories=System;TerminalEmulator;
+Keywords=terminal;shell;console;
+StartupNotify=false

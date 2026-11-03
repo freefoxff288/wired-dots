@@ -4,8 +4,24 @@ import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LS
 import org.kde.plasma.private.mpris as Mpris
+import QtCore
 
 Window {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: win
     width: 620; height: 250
     visible: true
@@ -20,11 +36,11 @@ Window {
     LS.Window.margins: ({ bottom: 60 })   // чуть выше панели задач (её верх — 44 px)
 
     readonly property string mono: "FiraCode Nerd Font Mono"
-    readonly property color bg: "#050b24"
-    readonly property color accent: "#6898f7"
-    readonly property color light: "#8eb4fb"
-    readonly property color text: "#dce6ff"
-    readonly property color dim: "#5f78b8"
+    readonly property color bg: wc("#050b24")
+    readonly property color accent: wc("#6898f7")
+    readonly property color light: wc("#8eb4fb")
+    readonly property color text: wc("#dce6ff")
+    readonly property color dim: wc("#5f78b8")
 
     Mpris.Mpris2Model { id: mpris }
     readonly property var p: mpris.currentPlayer
@@ -134,8 +150,8 @@ Window {
                 x: 18; y: 12
                 font.family: win.mono; font.pixelSize: 12; color: win.dim
                 textFormat: Text.StyledText
-                text: "<b><font color='#6898f7'>WIRED</font></b> · " + (win.has ? win.p.identity.toLowerCase() : "no signal")
-                      + (mpris.rowCount() > 1 ? "  <font color='#3a4f8c'>[tab ⇄]</font>" : "")
+                text: "<b><font color='" + wc(wc("#6898f7")) + "'>WIRED</font></b> · " + (win.has ? win.p.identity.toLowerCase() : "no signal")
+                      + (mpris.rowCount() > 1 ? "  <font color='" + wc(wc("#3a4f8c")) + "'>[tab ⇄]</font>" : "")
             }
             Text {
                 anchors.right: parent.right; anchors.rightMargin: 18; y: 12
@@ -150,7 +166,7 @@ Window {
             Rectangle {
                 id: art
                 x: 18; y: 40; width: 150; height: 150
-                radius: 6; color: "#0b1233"
+                radius: 6; color: wc("#0b1233")
                 border.width: 1; border.color: Qt.alpha(win.accent, 0.4)
                 clip: true
                 Image {
@@ -160,7 +176,7 @@ Window {
                     asynchronous: true
                     opacity: 0.85
                 }
-                Rectangle { anchors.fill: parent; color: "#3056e0"; opacity: 0.22 }   // тонировка под палитру
+                Rectangle { anchors.fill: parent; color: wc("#3056e0"); opacity: 0.22 }   // тонировка под палитру
                 Text {
                     anchors.centerIn: parent; visible: !win.has || !win.p.artUrl
                     text: "✝"; color: win.dim; font.pixelSize: 56
@@ -213,7 +229,7 @@ Window {
                 component Btn: Rectangle {
                     property string label; property bool big: false; signal hit()
                     width: big ? 56 : 42; height: 36; radius: 8
-                    color: ma.pressed ? "#3056e0" : ma.containsMouse ? "#16215a" : Qt.alpha("#0e1640", 0.9)
+                    color: ma.pressed ? wc("#3056e0") : ma.containsMouse ? wc("#16215a") : Qt.alpha(wc("#0e1640"), 0.9)
                     border.width: 1; border.color: Qt.alpha(win.accent, ma.containsMouse ? 0.8 : 0.35)
                     Text { anchors.centerIn: parent; text: parent.label; color: win.text; font.family: win.mono; font.pixelSize: big ? 18 : 15 }
                     MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.hit() }
@@ -238,7 +254,7 @@ Window {
 
             Text {
                 x: 18; anchors.bottom: parent.bottom; anchors.bottomMargin: 10
-                font.family: win.mono; font.pixelSize: 11; color: "#3a4f8c"
+                font.family: win.mono; font.pixelSize: 11; color: wc("#3a4f8c")
                 text: "› space play   ← → seek   ↑ ↓ vol   n/p track   esc close"
             }
         }

@@ -124,6 +124,7 @@ plugin=org.kde.plasma.bluetooth
 
 [Containments][23][Applets][28][General]
 extraItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.plasma.dwellclicker
+hiddenItems=org.kde.plasma.notifications
 knownItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.plasma.dwellclicker
 
 [Containments][23][Applets][38]
@@ -162,8 +163,24 @@ plugin=org.d3r.wired.eye
 immutability=1
 plugin=org.d3r.wired.sound
 
+[Containments][23][Applets][68]
+immutability=1
+plugin=org.d3r.wired.theme
+
+[Containments][23][Applets][68][Configuration]
+popupHeight=431
+popupWidth=440
+
+[Containments][23][Applets][69]
+immutability=1
+plugin=org.d3r.wired.notify
+
+[Containments][23][Applets][69][Configuration]
+popupHeight=561
+popupWidth=460
+
 [Containments][23][General]
-AppletOrder=24;64;26;65;66;67;28;38;39
+AppletOrder=24;64;26;65;66;67;68;28;38;39;69
 
 [Containments][4][Wallpaper][org.kde.image][General]
 Image=/usr/share/wallpapers/cachyos-wallpapers/north.png
@@ -171,8 +188,8 @@ PreviewImage=/usr/share/wallpapers/cachyos-wallpapers/north.png
 SlidePaths=/usr/share/wallpapers/
 
 [Containments][43]
-ItemGeometries-3440x1440=Applet-50:32,304,384,256,0;Applet-60:608,1120,464,240,0;Applet-59:2976,960,464,416,0;
-ItemGeometriesHorizontal=Applet-50:32,304,384,256,0;Applet-60:608,1120,464,240,0;Applet-59:2976,960,464,416,0;
+ItemGeometries-3440x1440=Applet-50:32,304,384,256,0;
+ItemGeometriesHorizontal=Applet-50:32,304,384,256,0;
 activityId=4b7fa7e5-b78f-45f4-ad55-f43c41838914
 formfactor=0
 immutability=1
@@ -189,26 +206,18 @@ plugin=org.d3r.wired
 DialogHeight=630
 DialogWidth=810
 
-[Containments][43][Applets][59]
-immutability=1
-plugin=org.d3r.wired.log
-
-[Containments][43][Applets][60]
-immutability=1
-plugin=org.d3r.wired.wires
-
 [Containments][43][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
 
 [Containments][43][General]
-changedPositions={"desktop:/org.telegram.desktop.desktop":["3440x1440,1080x1920","1","0"],"desktop:/starship.toml":["3440x1440,1080x1920","0","1"]}
+changedPositions={"desktop:/org.telegram.desktop.desktop":["1080x1920,3440x1440","1","0"],"desktop:/starship.toml":["1080x1920,3440x1440","0","1"]}
 lastResolution=3440x1440
-positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/steam.desktop","0","0","desktop:/org.telegram.desktop.desktop","1","0","desktop:/starship.toml","0","1"]}
+positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/org.telegram.desktop.desktop","1","0","desktop:/starship.toml","0","1","desktop:/steam.desktop","0","0"]}
 sortMode=-1
 
 [Containments][43][Wallpaper][org.d3r.wiredlive][General]
-Image=file:///home/d3r/Загрузки/Готическая синяя аниме-меланхолия.png
+Image=file:///home/d3r/.local/share/wired-themes/wallpapers/wired.png
 
 [Containments][43][Wallpaper][org.kde.image][General]
 Image=file:///home/d3r/Загрузки/Готическая синяя аниме-меланхолия.png
@@ -225,11 +234,14 @@ immutability=1
 lastScreen=1
 location=0
 plugin=org.kde.plasma.folder
-wallpaperplugin=org.kde.image
+wallpaperplugin=org.d3r.wiredlive
 
 [Containments][44][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
+
+[Containments][44][Wallpaper][org.d3r.wiredlive][General]
+Image=file:///home/d3r/.local/share/wired-themes/wallpapers/wired.png
 
 [Containments][44][Wallpaper][org.kde.image][General]
 Image=file:///usr/share/wallpapers/cachyos-wallpapers/limine-splash.png

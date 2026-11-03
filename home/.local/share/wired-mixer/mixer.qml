@@ -4,8 +4,24 @@ import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LS
 import org.kde.plasma.private.volume
+import QtCore
 
 Window {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: win
     width: 620; height: col.implicitHeight + 36
     visible: true
@@ -20,10 +36,10 @@ Window {
     LS.Window.margins: ({ bottom: 60 })   // как у Wired Player — над панелью
 
     readonly property string mono: "FiraCode Nerd Font Mono"
-    readonly property color bg: "#050b24"
-    readonly property color accent: "#6898f7"
-    readonly property color text: "#dce6ff"
-    readonly property color dim: "#5f78b8"
+    readonly property color bg: wc("#050b24")
+    readonly property color accent: wc("#6898f7")
+    readonly property color text: wc("#dce6ff")
+    readonly property color dim: wc("#5f78b8")
     readonly property real normal: 65536          // 100% у PulseAudio
 
     SinkModel { id: sinks }
@@ -45,10 +61,10 @@ Window {
         width: parent.width; height: 34
         Rectangle {   // тишина
             id: mute; width: 42; height: 30; radius: 8
-            color: mma.containsMouse ? "#16215a" : Qt.alpha("#0e1640", 0.9)
-            border.width: 1; border.color: f.dev && f.dev.muted ? "#e8607e" : Qt.alpha(win.accent, 0.35)
+            color: mma.containsMouse ? wc("#16215a") : Qt.alpha(wc("#0e1640"), 0.9)
+            border.width: 1; border.color: f.dev && f.dev.muted ? wc("#e8607e") : Qt.alpha(win.accent, 0.35)
             Text { anchors.centerIn: parent; font.family: win.mono; font.pixelSize: 15
-                   color: f.dev && f.dev.muted ? "#e8607e" : win.text
+                   color: f.dev && f.dev.muted ? wc("#e8607e") : win.text
                    text: f.mic ? (f.dev && f.dev.muted ? "󰍭" : "󰍬")
                               : f.dev && f.dev.muted ? "󰝟" : (f.frac > 0.5 ? "󰕾" : f.frac > 0 ? "󰖀" : "󰕿") }
             MouseArea { id: mma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -84,7 +100,7 @@ Window {
                 readonly property var dev: model.PulseObject
                 readonly property bool monitor: dev.name.endsWith(".monitor")
                 visible: !monitor; width: parent.width; height: monitor ? 0 : 30; radius: 6
-                color: dev.default ? Qt.alpha("#3056e0", 0.35) : dma.containsMouse ? "#16215a" : "transparent"
+                color: dev.default ? Qt.alpha(wc("#3056e0"), 0.35) : dma.containsMouse ? wc("#16215a") : "transparent"
                 border.width: dev.default ? 1 : 0; border.color: Qt.alpha(win.accent, 0.6)
                 Text { x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24; elide: Text.ElideRight
                        font.family: win.mono; font.pixelSize: 13; color: dev.default ? win.text : win.dim
@@ -135,7 +151,7 @@ Window {
                 Title { text: "INPUT"; topPadding: 10 }
                 Fader { dev: PreferredDevice.source; mic: true }
                 DevList { model: sources }
-                Text { topPadding: 6; font.family: win.mono; font.pixelSize: 11; color: "#3a4f8c"
+                Text { topPadding: 6; font.family: win.mono; font.pixelSize: 11; color: wc("#3a4f8c")
                        text: "› ↑ ↓ vol   shift+↑ ↓ mic   m mute   esc close" }
             }
         }

@@ -1,0 +1,6 @@
+[Unit]
+Description=Показать/спрятать выпадающий Wired Term
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'date +%%s%%N > %t/wired-term-drop.bell'

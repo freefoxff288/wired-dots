@@ -3,12 +3,28 @@ import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.ksysguard.sensors as Sensors
+import QtCore
 
 // Столбы и провода из Lain. Импульсы бегут чаще, когда по сети идёт трафик.
 PlasmoidItem {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: root
-    readonly property color cBg: "#070c26"
-    readonly property color cAccent: "#6898f7"
+    readonly property color cBg: wc("#070c26")
+    readonly property color cAccent: wc("#6898f7")
     readonly property string mono: "FiraCode Nerd Font Mono"
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -90,7 +106,7 @@ PlasmoidItem {
                     const W = width, H = height, p = poles();
                     g.reset();
                     // столбы с перекладинами и изоляторами
-                    g.strokeStyle = "#1b2a66"; g.fillStyle = "#1b2a66";
+                    g.strokeStyle = wc("#1b2a66"); g.fillStyle = wc("#1b2a66");
                     for (let j = 0; j < 2; j++) {
                         const x = p[j], top = H * 0.12;
                         g.fillRect(x - 3, top, 6, H - top);

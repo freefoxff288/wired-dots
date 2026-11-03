@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Собирает тему иконок «Wired Icons» из char-white: глифы приложений/папок/устройств/файлов
-получают градиент #dce6ff → #6898f7. Системные значки (actions, status, panel) берутся из char-white как есть."""
-import os, re, shutil, subprocess, sys
+получают градиент #dce6ff → #6898f7. Системные значки (actions, status, panel) берутся из char-white как есть.
+build.py [тема] — набор под тему Wired (wired-theme): градиент и свои рисунки перекрашиваются её цветами,
+для темы не-wired набор называется Wired-Icons-<Scheme>. Запускает ~/.local/share/wired-themes/apply.py, когда набора ещё нет."""
+import importlib.util, os, re, shutil, subprocess, sys
+
+_spec = importlib.util.spec_from_file_location("wired_apply", os.path.expanduser("~/.local/share/wired-themes/apply.py"))
+W = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(W)
 
 SRC = "/usr/share/icons/char-white"
-DST = os.path.expanduser("~/.local/share/icons/Wired-Icons")
+THEME = next((t for t in W.THEMES if t["id"] == (sys.argv[1] if len(sys.argv) > 1 else "wired")), W.WIRED)
+DST = os.path.expanduser("~/.local/share/icons/Wired-Icons" + ("" if THEME is W.WIRED else "-" + THEME["scheme"]))
 DIRS = ["apps", "places", "devices", "mimetypes", "categories"]
-TOP, BOTTOM = "#e6eeff", "#4f7ff2"
+TOP, BOTTOM = (W.hx(W.recolor(W.rgb(c), THEME)) for c in ("#e6eeff", "#4f7ff2"))
 
 ALIASES = {
     "org.kde.dolphin": "system-file-manager", "Alacritty": "utilities-terminal",
@@ -61,14 +67,15 @@ def main():
     # свои рисунки + синонимы для приложений, которых нет в char-white
     here = os.path.dirname(os.path.abspath(__file__))
     for f in os.listdir(os.path.join(here, "custom")):
-        shutil.copy(os.path.join(here, "custom", f), os.path.join(DST, "apps", "scalable", f))
+        with open(os.path.join(here, "custom", f)) as fh: svg = W.sub_hex(fh.read(), THEME)
+        with open(os.path.join(DST, "apps", "scalable", f), "w") as fh: fh.write(svg)
     for name, target in ALIASES.items():
         for size in os.listdir(os.path.join(DST, "apps")):
             d = os.path.join(DST, "apps", size)
             if os.path.exists(os.path.join(d, target + ".svg")) and not os.path.lexists(os.path.join(d, name + ".svg")):
                 os.symlink(target + ".svg", os.path.join(d, name + ".svg"))
     with open(os.path.join(SRC, "index.theme")) as fh: idx = fh.read()
-    idx = re.sub(r"(?m)^Name=.*$", "Name=Wired Icons", idx, count=1)
+    idx = re.sub(r"(?m)^Name=.*$", "Name=Wired Icons" + ("" if THEME is W.WIRED else " " + THEME["name"]), idx, count=1)
     idx = re.sub(r"(?m)^Comment=.*$", "Comment=char-white в палитре Wired", idx, count=1)
     idx = re.sub(r"(?m)^Inherits=.*\n", "", idx)
     idx = re.sub(r"(?m)^(Name=.*)$", r"\1\nInherits=char-white,breeze-dark,hicolor", idx, count=1)
@@ -76,7 +83,8 @@ def main():
     subprocess.run(["gtk-update-icon-cache", "-qf", DST])
     print(f"перекрашено {done} иконок → {DST}")
 
-# самопроверка на мини-примере
+# самопроверка на мини-примере (для синей темы — исходный градиент)
+assert THEME is not W.WIRED or (TOP, BOTTOM) == ("#e6eeff", "#4f7ff2")
 _t = recolor('<svg height="16"><defs></defs><path fill="currentColor" class="ColorScheme-Text" d="M0 0"/></svg>')
 assert _t and 'fill="url(#wired-grad)"' in _t and 'y2="16"' in _t, _t
 assert recolor('<svg><path fill="red"/></svg>') is None

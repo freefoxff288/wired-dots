@@ -1,0 +1,9 @@
+[Unit]
+Description=Тема Wired: следить за ~/.config/wired-theme
+
+[Path]
+PathModified=%h/.config/wired-theme
+Unit=wired-theme.service
+
+[Install]
+WantedBy=default.target

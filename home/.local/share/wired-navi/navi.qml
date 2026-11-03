@@ -6,8 +6,24 @@ import QtQuick.Window
 import org.kde.layershell as LS
 import org.kde.milou as Milou
 import org.kde.kirigami as Kirigami
+import QtCore
 
 Window {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: win
     width: 780
     height: Math.min(560, 112 + (results.count > 0 ? results.contentHeight + 14 : hints.implicitHeight + 24))
@@ -23,11 +39,11 @@ Window {
     LS.Window.margins: ({ top: Math.round(Screen.height * 0.22) })
 
     readonly property string mono: "FiraCode Nerd Font Mono"
-    readonly property color bg: "#050b24"
-    readonly property color accent: "#6898f7"
-    readonly property color light: "#8eb4fb"
-    readonly property color text: "#dce6ff"
-    readonly property color dim: "#5f78b8"
+    readonly property color bg: wc("#050b24")
+    readonly property color accent: wc("#6898f7")
+    readonly property color light: wc("#8eb4fb")
+    readonly property color text: wc("#dce6ff")
+    readonly property color dim: wc("#5f78b8")
 
     // ── «звонок» от хоткея ──
     readonly property string bell: "file://" + Qt.application.arguments[Qt.application.arguments.length - 1]
@@ -91,7 +107,7 @@ Window {
             Text {
                 x: 18; y: 12
                 font.family: win.mono; font.pixelSize: 12; color: win.dim; textFormat: Text.StyledText
-                text: "<b><font color='#6898f7'>NAVI</font></b> · copland os enterprise"
+                text: "<b><font color='" + wc(wc("#6898f7")) + "'>NAVI</font></b> · copland os enterprise"
             }
             Text {
                 anchors.right: parent.right; anchors.rightMargin: 18; y: 12
@@ -103,7 +119,7 @@ Window {
             Rectangle {
                 id: field
                 x: 14; y: 38; width: parent.width - 28; height: 52; radius: 8
-                color: Qt.alpha("#0e1640", 0.9)
+                color: Qt.alpha(wc("#0e1640"), 0.9)
                 border.width: 1; border.color: Qt.alpha(win.accent, input.activeFocus ? 0.7 : 0.3)
                 Text {
                     id: prompt
@@ -116,7 +132,7 @@ Window {
                     anchors.left: prompt.right; anchors.leftMargin: 12; anchors.right: parent.right; anchors.rightMargin: 16
                     anchors.verticalCenter: parent.verticalCenter
                     font.family: win.mono; font.pixelSize: 20; color: win.text
-                    selectionColor: "#3056e0"; selectedTextColor: win.text
+                    selectionColor: wc("#3056e0"); selectedTextColor: win.text
                     cursorDelegate: Rectangle {
                         width: 11; color: win.light
                         SequentialAnimation on opacity { loops: Animation.Infinite; running: input.activeFocus
@@ -157,7 +173,7 @@ Window {
                 }
                 Text {
                     visible: !input.text; topPadding: 8
-                    font.family: win.mono; font.pixelSize: 12; color: "#3a4f8c"
+                    font.family: win.mono; font.pixelSize: 12; color: wc("#3a4f8c")
                     text: "  no matter where you go, everyone's connected."
                 }
             }
@@ -171,7 +187,7 @@ Window {
                 highlightMoveDuration: 80
                 model: Milou.ResultsModel { id: resultsModel; limit: 12 }
                 highlight: Rectangle {
-                    radius: 7; color: Qt.alpha("#16215a", 0.95)
+                    radius: 7; color: Qt.alpha(wc("#16215a"), 0.95)
                     border.width: 1; border.color: Qt.alpha(win.accent, 0.45)
                     Rectangle { x: 0; y: 6; width: 3; height: parent.height - 12; radius: 1.5; color: win.accent }
                 }
@@ -192,7 +208,7 @@ Window {
                         Text {
                             width: parent.width; elide: Text.ElideRight
                             font.family: win.mono; font.pixelSize: 15; font.bold: row.cur
-                            color: row.cur ? win.text : "#c5dafd"
+                            color: row.cur ? win.text : wc("#c5dafd")
                             text: row.model.display || ""
                             textFormat: Text.PlainText
                         }
@@ -206,7 +222,7 @@ Window {
                     Text {
                         id: catLabel
                         anchors.right: parent.right; anchors.rightMargin: 14; anchors.verticalCenter: parent.verticalCenter
-                        font.family: win.mono; font.pixelSize: 11; color: row.cur ? win.light : "#3a4f8c"
+                        font.family: win.mono; font.pixelSize: 11; color: row.cur ? win.light : wc("#3a4f8c")
                         text: (row.model.category || "").toLowerCase()
                     }
                     MouseArea {

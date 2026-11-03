@@ -3,12 +3,28 @@ import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.ksysguard.sensors as Sensors
+import QtCore
 
 // Бесконечный лог Wired: выдуманные сообщения NAVI вперемешку с настоящими показателями системы.
 PlasmoidItem {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: root
-    readonly property color cBg: "#070c26"
-    readonly property color cAccent: "#6898f7"
+    readonly property color cBg: wc("#070c26")
+    readonly property color cAccent: wc("#6898f7")
     readonly property string mono: "FiraCode Nerd Font Mono"
     readonly property int maxLines: 20
 
@@ -35,26 +51,26 @@ PlasmoidItem {
         // при старте датчики ещё отдают нули — первые строки только выдуманные
         const r = fakeOnly || n(ram) === 0 ? 0.3 + Math.random() * 0.7 : Math.random();
         if (r < 0.30) return pick([
-            ["SYS", "#6fcfa8", "cpu load " + n(cpu) + "%" + (n(temp) > 0 ? " · core temp " + n(temp) + "°C" : "")],
-            ["SYS", "#6fcfa8", "memory in use " + n(ram) + "% · stable"],
-            ["SYS", "#6fcfa8", "gpu0 load " + n(gpu) + "%"],
-            ["NET", "#8eb4fb", "inbound " + (Number(down.value || 0) / 1024).toFixed(1) + " KiB/s"]]);
+            ["SYS", wc("#6fcfa8"), "cpu load " + n(cpu) + "%" + (n(temp) > 0 ? " · core temp " + n(temp) + "°C" : "")],
+            ["SYS", wc("#6fcfa8"), "memory in use " + n(ram) + "% · stable"],
+            ["SYS", wc("#6fcfa8"), "gpu0 load " + n(gpu) + "%"],
+            ["NET", wc("#8eb4fb"), "inbound " + (Number(down.value || 0) / 1024).toFixed(1) + " KiB/s"]]);
         if (r < 0.88) return pick([
-            ["NAVI", "#6898f7", "protocol 7 handshake ... ok"],
-            ["NAVI", "#6898f7", "layer sync " + Math.floor(Math.random() * 13 + 1) + "/13 complete"],
-            ["NAVI", "#6898f7", "copland os enterprise · heartbeat 0x" + hex(4)],
-            ["NAVI", "#6898f7", "psyche processor ... nominal"],
-            ["WIRED", "#8eb4fb", "presence detected at node " + hex(2) + ":" + hex(2) + ":" + hex(2)],
-            ["WIRED", "#8eb4fb", "packet " + hex(8) + " routed via schumann band"],
-            ["WIRED", "#8eb4fb", "signal strength " + (70 + Math.floor(Math.random() * 30)) + "%"],
-            ["WIRED", "#8eb4fb", "memory echo " + hex(6) + " restored"],
-            ["KNIGHTS", "#e8607e", "intrusion attempt from 0x" + hex(8) + " · dropped"],
-            ["KNIGHTS", "#e8607e", "unauthorized observer ... traced"],
-            ["TACHIBANA", "#e8c27a", "lab feed online · project " + hex(3)],
-            ["LAIN", "#c5dafd", pick(["who are you?", "i am here.", "everyone is connected.",
+            ["NAVI", wc("#6898f7"), "protocol 7 handshake ... ok"],
+            ["NAVI", wc("#6898f7"), "layer sync " + Math.floor(Math.random() * 13 + 1) + "/13 complete"],
+            ["NAVI", wc("#6898f7"), "copland os enterprise · heartbeat 0x" + hex(4)],
+            ["NAVI", wc("#6898f7"), "psyche processor ... nominal"],
+            ["WIRED", wc("#8eb4fb"), "presence detected at node " + hex(2) + ":" + hex(2) + ":" + hex(2)],
+            ["WIRED", wc("#8eb4fb"), "packet " + hex(8) + " routed via schumann band"],
+            ["WIRED", wc("#8eb4fb"), "signal strength " + (70 + Math.floor(Math.random() * 30)) + "%"],
+            ["WIRED", wc("#8eb4fb"), "memory echo " + hex(6) + " restored"],
+            ["KNIGHTS", wc("#e8607e"), "intrusion attempt from 0x" + hex(8) + " · dropped"],
+            ["KNIGHTS", wc("#e8607e"), "unauthorized observer ... traced"],
+            ["TACHIBANA", wc("#e8c27a"), "lab feed online · project " + hex(3)],
+            ["LAIN", wc("#c5dafd"), pick(["who are you?", "i am here.", "everyone is connected.",
                                       "no matter where you go, everyone's connected.", "present day. present time.",
                                       "the wired is just another layer of the real world."])]]);
-        return ["????", "#e8607e", junk(16 + Math.floor(Math.random() * 14))];
+        return ["????", wc("#e8607e"), junk(16 + Math.floor(Math.random() * 14))];
     }
 
     ListModel { id: lines }
@@ -125,14 +141,14 @@ PlasmoidItem {
                         // старые строки тускнеют
                         opacity: 0.25 + 0.75 * (index + 1) / lines.count
                         spacing: 8
-                        Text { text: model.ts; font.family: root.mono; font.pixelSize: 12; color: "#3a4f8c" }
+                        Text { text: model.ts; font.family: root.mono; font.pixelSize: 12; color: wc("#3a4f8c") }
                         Text { text: (model.tag || "").padEnd(9); font.family: root.mono; font.pixelSize: 12; font.bold: true; color: model.tagColor }
                         Text {
                             width: parent.width - x
                             elide: Text.ElideRight
                             text: (model.msg || "").slice(0, model.shown) + (index === lines.count - 1 ? "_" : "")
                             font.family: root.mono; font.pixelSize: 12
-                            color: "#c5dafd"
+                            color: wc("#c5dafd")
                         }
                     }
                 }

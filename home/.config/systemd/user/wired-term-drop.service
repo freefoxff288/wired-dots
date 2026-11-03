@@ -1,0 +1,12 @@
+[Unit]
+Description=Wired Term: выпадающий терминал (живёт в фоне скрытым, F12)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStartPre=/bin/sh -c 'echo 0 > %t/wired-term-drop.bell'
+ExecStart=%h/.local/bin/wired-term --drop %t/wired-term-drop.bell
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

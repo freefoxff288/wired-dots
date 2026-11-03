@@ -15,7 +15,7 @@
 @define-color insensitive_unfocused_fg_color_breeze #505875;
 @define-color insensitive_unfocused_selected_bg_color_breeze #0a1131;
 @define-color insensitive_unfocused_selected_fg_color_breeze #505875;
-@define-color link_color_breeze #6898f7;
+@define-color link_color_breeze #8eb4fb;
 @define-color link_visited_color_breeze #b9a2fa;
 @define-color success_color_backdrop_breeze #6fcfa8;
 @define-color success_color_breeze #6fcfa8;
@@ -51,8 +51,8 @@
 @define-color theme_header_foreground_breeze #dce6ff;
 @define-color theme_header_foreground_insensitive_backdrop_breeze #dce6ff;
 @define-color theme_header_foreground_insensitive_breeze #dce6ff;
-@define-color theme_hovering_selected_bg_color_breeze #6898f7;
-@define-color theme_selected_bg_color_breeze #4a6eb8;
+@define-color theme_hovering_selected_bg_color_breeze #8eb4fb;
+@define-color theme_selected_bg_color_breeze #3056e0;
 @define-color theme_selected_fg_color_breeze #ffffff;
 @define-color theme_text_color_breeze #dce6ff;
 @define-color theme_titlebar_background_backdrop_breeze #0b1233;
@@ -65,8 +65,8 @@
 @define-color theme_unfocused_base_color_breeze #070c26;
 @define-color theme_unfocused_bg_color_breeze #0b1233;
 @define-color theme_unfocused_fg_color_breeze #dce6ff;
-@define-color theme_unfocused_selected_bg_color_alt_breeze #1d2b4d;
-@define-color theme_unfocused_selected_bg_color_breeze #1d2b4d;
+@define-color theme_unfocused_selected_bg_color_alt_breeze #152460;
+@define-color theme_unfocused_selected_bg_color_breeze #152460;
 @define-color theme_unfocused_selected_fg_color_breeze #dce6ff;
 @define-color theme_unfocused_text_color_breeze #dce6ff;
 @define-color theme_unfocused_view_bg_color_breeze #070b24;

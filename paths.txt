@@ -79,4 +79,16 @@
 .local/share/wired-browser
 .local/bin/wired-browser
 .local/share/applications/wired-browser.desktop
+.local/share/wired-term
+.local/bin/wired-term
+.local/share/applications/wired-term.desktop
+.config/systemd/user/wired-term-drop.service
+.config/systemd/user/wired-term-drop-toggle.service
+# темы Wired на весь рабочий стол (wired-theme)
+.local/share/wired-themes
+.local/bin/wired-theme
+.config/wired-theme
+.config/systemd/user/wired-theme.path
+.config/systemd/user/wired-theme.service
+.config/systemd/user/plasma-plasmashell.service.d/wired-theme.conf
 .config/kwinrulesrc

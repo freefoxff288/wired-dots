@@ -3,17 +3,33 @@ import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.ksysguard.sensors as Sensors
+import QtCore
 
 PlasmoidItem {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: root
 
     // палитра схемы Wired (как в Plasma/kitty)
-    readonly property color cBg: "#070c26"
-    readonly property color cAccent: "#6898f7"
-    readonly property color cLight: "#8eb4fb"
-    readonly property color cText: "#c5dafd"
-    readonly property color cDim: "#5f78b8"
-    readonly property color cHot: "#e8607e"
+    readonly property color cBg: wc("#070c26")
+    readonly property color cAccent: wc("#6898f7")
+    readonly property color cLight: wc("#8eb4fb")
+    readonly property color cText: wc("#c5dafd")
+    readonly property color cDim: wc("#5f78b8")
+    readonly property color cHot: wc("#e8607e")
     readonly property string mono: "FiraCode Nerd Font Mono" // строго моноширинный: иначе nbsp уже символа и колонки едут
 
     property date now: new Date()

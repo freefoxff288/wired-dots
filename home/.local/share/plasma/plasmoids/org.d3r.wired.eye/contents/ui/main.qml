@@ -3,9 +3,25 @@ import QtQuick.Window
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5
+import QtCore
 
 // Глаз на панели. Координаты курсора берёт у wired-feed (/cursor), их туда шлёт KWin-скрипт.
 PlasmoidItem {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: root
     preferredRepresentation: fullRepresentation
     property real lookX: 0     // -1..1
@@ -79,12 +95,12 @@ PlasmoidItem {
                 g.save(); g.clip();
                 // радужка и зрачок
                 const r = H * 0.3, px = cx + root.lookX * (rx - r - 1), py = cy + root.lookY * (H / 2 - r) * 0.6;
-                g.fillStyle = "#3056e0"; g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fill();
-                g.strokeStyle = "#8eb4fb"; g.lineWidth = 1; g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.stroke();
-                g.fillStyle = "#050b24"; g.beginPath(); g.arc(px, py, r * 0.45, 0, Math.PI * 2); g.fill();
-                g.fillStyle = "#dce6ff"; g.beginPath(); g.arc(px - r * 0.3, py - r * 0.3, r * 0.15, 0, Math.PI * 2); g.fill();
+                g.fillStyle = wc("#3056e0"); g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fill();
+                g.strokeStyle = wc("#8eb4fb"); g.lineWidth = 1; g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.stroke();
+                g.fillStyle = wc("#050b24"); g.beginPath(); g.arc(px, py, r * 0.45, 0, Math.PI * 2); g.fill();
+                g.fillStyle = wc("#dce6ff"); g.beginPath(); g.arc(px - r * 0.3, py - r * 0.3, r * 0.15, 0, Math.PI * 2); g.fill();
                 g.restore();
-                g.strokeStyle = "#6898f7"; g.lineWidth = 1.5;
+                g.strokeStyle = wc("#6898f7"); g.lineWidth = 1.5;
                 g.beginPath(); g.moveTo(cx - rx, cy); g.quadraticCurveTo(cx, cy - ry * 2, cx + rx, cy);
                 g.quadraticCurveTo(cx, cy + ry * 2, cx - rx, cy); g.stroke();
             }

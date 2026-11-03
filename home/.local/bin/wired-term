@@ -1,0 +1,10 @@
+#!/bin/sh
+# Wired Term — терминал в стиле Wired. Нужен пакет qmltermwidget (sudo pacman -S qmltermwidget).
+# wired-term [--drop файл-звонок] — второй вариант запускает служба wired-term-drop (F12).
+D="$HOME/.local/share/wired-term"; M="$D/qml/QMLTermWidget"; SYS=/usr/lib/qt6/qml/QMLTermWidget
+[ -e "$SYS/qmldir" ] || { notify-send "Wired Term" "нужен пакет: sudo pacman -S qmltermwidget" 2>/dev/null; echo "нужен пакет: sudo pacman -S qmltermwidget" >&2; exit 1; }
+# схемы тем лежат рядом, а сам модуль — системный: qmltermwidget ищет схемы только в своей папке
+for f in qmldir libqmltermwidget.so kb-layouts QMLTermScrollbar.qml; do ln -sfn "$SYS/$f" "$M/$f"; done
+export QML_IMPORT_PATH="$D/qml" QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1
+[ "$1" = --drop ] && exec /usr/lib/qt6/bin/qml "$D/drop.qml" -- "$2"
+exec /usr/lib/qt6/bin/qml "$D/Term.qml" -- "$@"

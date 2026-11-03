@@ -2,12 +2,28 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
+import QtCore
 
 // Осциллограф: волна звука, который сейчас играет (служба wired-feed, 127.0.0.1:47811/scope).
 PlasmoidItem {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: root
-    readonly property color cBg: "#070c26"
-    readonly property color cAccent: "#6898f7"
+    readonly property color cBg: wc("#070c26")
+    readonly property color cAccent: wc("#6898f7")
     readonly property string mono: "FiraCode Nerd Font Mono"
     property var wave: []
     property var trail: []      // прошлые кадры — «послесвечение люминофора»
@@ -103,16 +119,16 @@ PlasmoidItem {
                     line(g, w, 0.2, 5, gain);      // свечение
                     line(g, w, 0.95, 1.4, gain);   // сам луч
 
-                    g.font = "bold 12px '" + root.mono + "'"; g.fillStyle = "#6898f7";
+                    g.font = "bold 12px '" + root.mono + "'"; g.fillStyle = wc("#6898f7");
                     g.fillText("CH1", 14, 22);
-                    g.font = "12px '" + root.mono + "'"; g.fillStyle = "#5f78b8";
+                    g.font = "12px '" + root.mono + "'"; g.fillStyle = wc("#5f78b8");
                     g.fillText("· audio monitor · 22.05 kHz", 46, 22);
                     const db = root.rms > 0 ? 20 * Math.log10(root.rms) : -99;
                     const lvl = root.online ? (db < -60 ? "-∞ dB  no signal_" : db.toFixed(1) + " dB") : "wired-feed offline_";
                     g.textAlign = "right";
-                    g.fillStyle = db > -6 ? "#e8607e" : "#5f78b8";
+                    g.fillStyle = db > -6 ? wc("#e8607e") : wc("#5f78b8");
                     g.fillText(lvl, W - 14, 22);
-                    g.textAlign = "left"; g.fillStyle = "#3a4f8c";
+                    g.textAlign = "left"; g.fillStyle = wc("#3a4f8c");
                     g.fillText("› signal of the wired", 14, H - 8);
                 }
             }

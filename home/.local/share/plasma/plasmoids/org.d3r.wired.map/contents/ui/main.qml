@@ -2,12 +2,28 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
+import QtCore
 
 // Домашняя сеть как созвездие: узлы Syncthing и пакеты между ними. Данные — от службы wired-feed (127.0.0.1:47811/net).
 PlasmoidItem {
+    // ── тема Wired (wired-theme): синие цвета берутся через wc() из ~/.config/wired-theme.json и меняются на лету ──
+    QtObject { id: wiredTheme; property var map: ({}) }
+    function wc(h) { return wiredTheme.map[h] || h; }
+    Timer {
+        interval: 1000; running: true; repeat: true; triggeredOnStart: true
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE || !x.responseText) return;
+                try { const m = JSON.parse(x.responseText).map || {}; if (JSON.stringify(m) !== JSON.stringify(wiredTheme.map)) wiredTheme.map = m; } catch (e) {}
+            };
+            x.open("GET", StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/.config/wired-theme.json"); x.send();
+        }
+    }
+
     id: root
-    readonly property color cBg: "#070c26"
-    readonly property color cAccent: "#6898f7"
+    readonly property color cBg: wc("#070c26")
+    readonly property color cAccent: wc("#6898f7")
     readonly property string mono: "FiraCode Nerd Font Mono"
     property var net: ({ nodes: {}, links: [] })
     property bool online: false
@@ -148,21 +164,21 @@ PlasmoidItem {
                             g.strokeStyle = Qt.rgba(0.56, 0.71, 0.98, 0.35 * (1 - pulse));
                             g.beginPath(); g.arc(n.x, n.y, r + 4 + pulse * 10, 0, Math.PI * 2); g.stroke();
                         }
-                        g.fillStyle = n.up ? "#8eb4fb" : "#2a3870";
+                        g.fillStyle = n.up ? wc("#8eb4fb") : wc("#2a3870");
                         g.beginPath(); g.arc(n.x, n.y, r, 0, Math.PI * 2); g.fill();
                         g.fillStyle = root.cBg; g.beginPath(); g.arc(n.x, n.y, r - 3.5, 0, Math.PI * 2); g.fill();
                         g.font = "bold 13px '" + root.mono + "'";
-                        g.fillStyle = n.up ? "#c5dafd" : "#5f78b8";
+                        g.fillStyle = n.up ? wc("#c5dafd") : wc("#5f78b8");
                         g.fillText(n.label, n.x, n.y + r + 18);
                         g.font = "11px '" + root.mono + "'";
-                        g.fillStyle = "#5f78b8";
+                        g.fillStyle = wc("#5f78b8");
                         g.fillText(n.up ? n.role : "offline", n.x, n.y + r + 32);
                     }
                     // подписи
                     g.textAlign = "left";
-                    g.font = "bold 13px '" + root.mono + "'"; g.fillStyle = "#6898f7";
+                    g.font = "bold 13px '" + root.mono + "'"; g.fillStyle = wc("#6898f7");
                     g.fillText("WIRED", 14, 22);
-                    g.font = "13px '" + root.mono + "'"; g.fillStyle = "#5f78b8";
+                    g.font = "13px '" + root.mono + "'"; g.fillStyle = wc("#5f78b8");
                     g.fillText("· local layer", 64, 22);
                     const nodes = Object.keys(pos).length, links = (root.net.links || []).filter(l => l.up).length;
                     const rate = (root.net.links || []).reduce((s, l) => s + (l.rate || 0), 0);

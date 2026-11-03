@@ -95,3 +95,38 @@ disabled = false
 time_format = '%H:%M'
 style = 'dim'
 format = '[$time]($style)'
+
+# >>> wired-themes (генерирует ~/.local/share/wired-themes/apply.py)
+[palettes.psyche]
+accent = '#e13c42'
+light = '#ff8e92'
+text = '#fdc5c7'
+dim = '#b25c60'
+hot = '#e8607e'
+warm = '#e8c27a'
+green = '#6fcfa8'
+[palettes.navi]
+accent = '#64d29d'
+light = '#9becc9'
+text = '#c9f9e1'
+dim = '#4f9a6c'
+hot = '#e8607e'
+warm = '#e8c27a'
+green = '#6fcfa8'
+[palettes.nana]
+accent = '#e0607a'
+light = '#eed1cb'
+text = '#f0d2d9'
+dim = '#93767f'
+hot = '#e8607e'
+warm = '#e8c27a'
+green = '#6fcfa8'
+[palettes.ink]
+accent = '#c9c9ca'
+light = '#f4f4f4'
+text = '#e1e1e1'
+dim = '#8a8686'
+hot = '#e8607e'
+warm = '#e8c27a'
+green = '#6fcfa8'
+# <<< wired-themes
