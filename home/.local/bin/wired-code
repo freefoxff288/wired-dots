@@ -1,0 +1,14 @@
+#!/bin/sh
+# Wired Code — редактор кода. wired-code [файл|папка]
+D="$HOME/.local/share/wired-code"; M="$HOME/.local/share/wired-term/qml/QMLTermWidget"; SYS=/usr/lib/qt6/qml/QMLTermWidget
+[ -e "$SYS/qmldir" ] || { notify-send "Wired Code" "нужен qmltermwidget"; exit 1; }
+# общий с Wired Term модуль терминала (системный + схемы цветов Wired)
+mkdir -p "$M"; for f in qmldir libqmltermwidget.so kb-layouts QMLTermScrollbar.qml; do ln -sfn "$SYS/$f" "$M/$f"; done
+export QML_IMPORT_PATH="$HOME/.local/share/wired-term/qml" QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1
+# автодополнение C++: мост к clangd; его родитель — этот процесс, после exec это сам редактор, с ним мост и завершится
+LSP=""
+if command -v clangd >/dev/null; then
+    LSP="${XDG_RUNTIME_DIR:-/tmp}/wired-code/lsp-$$.port"
+    python3 "$D/lsp.py" "$LSP" &
+fi
+exec /usr/lib/qt6/bin/qml "$D/Code.qml" -- ${LSP:+--lsp "$LSP"} "$@"

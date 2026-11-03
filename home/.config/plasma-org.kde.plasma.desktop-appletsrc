@@ -213,7 +213,7 @@ DialogWidth=810
 [Containments][43][General]
 changedPositions={"desktop:/org.telegram.desktop.desktop":["1080x1920,3440x1440","1","0"],"desktop:/starship.toml":["1080x1920,3440x1440","0","1"]}
 lastResolution=3440x1440
-positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/org.telegram.desktop.desktop","1","0","desktop:/starship.toml","0","1","desktop:/steam.desktop","0","0"]}
+positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/starship.toml","0","1","desktop:/steam.desktop","0","0","desktop:/org.telegram.desktop.desktop","1","0"]}
 sortMode=-1
 
 [Containments][43][Wallpaper][org.d3r.wiredlive][General]

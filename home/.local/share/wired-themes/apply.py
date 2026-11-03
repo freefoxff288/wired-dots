@@ -39,6 +39,38 @@ def write(path, text):
     if old != text: open(path, "w").write(text)
 
 
+def hsl(h, s, l): return hx(tuple(round(v * 255) for v in colorsys.hls_to_rgb((h % 360) / 360, l, max(0, min(1, s)))))
+
+
+def syntax_theme(t):
+    """Тема подсветки кода (KSyntaxHighlighting) для Wired Code: оттенки — повороты от цвета темы, чтобы
+    ключевые слова, функции, строки и числа различались, но оставались в палитре."""
+    h, k = t["hue"], t["sat"]
+    c = lambda dh, s, l: hsl(h + dh, s * k, l)
+    st = lambda col, **f: {"text-color": col, "selected-text-color": col, **f}
+    fn, bi, sg, nm, pp = c(50, .75, .74), c(-45, .85, .72), c(-100, .5, .7), c(180, .6, .72), c(95, .55, .7)
+    if k == 0: fn, bi, sg, nm, pp = "#e6e6e6", "#ffffff", "#a8a8a8", "#cfcfcf", "#8f8f8f"
+    styles = {
+        "Normal": st(t["text"]), "Keyword": st(t["acc"], bold=True), "ControlFlow": st(t["acc"], bold=True),
+        "Function": st(fn), "BuiltIn": st(bi, bold=True), "Variable": st(t["text"]), "Operator": st(t["light"]),
+        "DataType": st(t["light"], bold=True), "Extension": st(fn), "Preprocessor": st(pp), "Import": st(pp),
+        "Attribute": st(pp), "String": st(sg), "VerbatimString": st(sg), "SpecialString": st(sg, bold=True),
+        "Char": st(sg), "SpecialChar": st(nm), "DecVal": st(nm), "BaseN": st(nm), "Float": st(nm), "Constant": st(nm, bold=True),
+        "Comment": st(t["dim"], italic=True), "Documentation": st(t["dim"], italic=True), "Annotation": st(t["dim"]),
+        "CommentVar": st(t["light"], italic=True), "RegionMarker": st(t["dim"]), "Information": st(t["light"]),
+        "Warning": st("#e8b85e"), "Alert": st("#e8607e", bold=True), "Error": st("#e8607e", underline=True), "Others": st(t["text"]),
+    }
+    ed = {"BackgroundColor": t["bg"], "TextSelection": t["sel"], "CurrentLine": t["panel"], "SearchHighlight": t["btn"],
+          "ReplaceHighlight": t["btn"], "BracketMatching": t["btn"], "TabMarker": t["head"], "IndentationLine": t["head"],
+          "IconBorder": t["bg"], "LineNumbers": t["dim"], "CurrentLineNumber": t["light"], "Separator": t["head"],
+          "CodeFolding": t["panel"], "SpellChecking": "#e8607e", "WordWrapMarker": t["head"], "MarkBookmark": t["acc"],
+          "MarkBreakpointActive": "#e8607e", "MarkBreakpointReached": "#e8b85e", "MarkBreakpointDisabled": t["dim"],
+          "MarkExecution": t["light"], "MarkWarning": "#e8b85e", "MarkError": "#e8607e",
+          "ModifiedLines": t["acc"], "SavedLines": t["light"], "TemplateBackground": t["panel"],
+          "TemplatePlaceholder": t["head"], "TemplateFocusedPlaceholder": t["btn"], "TemplateReadOnlyPlaceholder": t["panel"]}
+    return {"metadata": {"name": "Wired " + t["scheme"], "revision": 1}, "text-styles": styles, "editor-colors": ed}
+
+
 def main():
     cur = open(f"{H}/.config/wired-theme").read().strip() if os.path.exists(f"{H}/.config/wired-theme") else "wired"
     t = next((x for x in THEMES if x["id"] == cur), WIRED)
@@ -60,6 +92,10 @@ def main():
     for x in THEMES:
         write(f"{H}/.local/share/wired-term/qml/QMLTermWidget/color-schemes/{x['scheme']}.colorscheme",
               sub_triplets(tpl("term.colorscheme"), x).replace("Description=Wired Term", f"Description=Wired Term {x['scheme']}"))
+
+    # Wired Code: темы подсветки кода — все сразу, редактор выбирает сам
+    for x in THEMES:
+        write(f"{H}/.local/share/org.kde.syntax-highlighting/themes/wired-{x['id']}.theme", json.dumps(syntax_theme(x), indent=1))
 
     # Plasma: своя схема на тему (Wired, WiredPsyche…)
     name = "Wired" if t is WIRED else "Wired" + t["scheme"]
@@ -99,7 +135,8 @@ def main():
     write(f"{D}/fetch.sh", "# сгенерировано apply.py: цвета wiredfetch для темы " + t["id"] + "\nRC=(" + " ".join(pairs) + ")\n")
 
     # отдельные SVG со своими цветами: значок браузера, значки звука на панели
-    for src, dst in [("browser-icon.svg", f"{H}/.local/share/wired-browser/icon.svg")] + \
+    for src, dst in [("browser-icon.svg", f"{H}/.local/share/wired-browser/icon.svg"), ("term-icon.svg", f"{H}/.local/share/wired-term/icon.svg"),
+                     ("code-icon.svg", f"{H}/.local/share/wired-code/icon.svg")] + \
             [(f"sound/{n}", f"{H}/.local/share/plasma/plasmoids/org.d3r.wired.sound/contents/icons/{n}") for n in os.listdir(f"{D}/templates/svg/sound")]:
         write(dst, sub_hex(tpl("svg/" + src), t))
 
@@ -161,4 +198,5 @@ if __name__ == "__main__":
     assert recolor(rgb("#1b2a66"), WIRED) == rgb("#1b2a66")
     assert recolor(rgb("#1b2a66"), psy)[0] > recolor(rgb("#1b2a66"), psy)[2]
     assert len(set(recolor(rgb("#1b2a66"), next(x for x in THEMES if x["id"] == "ink")))) == 1
+    assert syntax_theme(psy)["text-styles"]["Keyword"]["text-color"] == psy["acc"] and hsl(0, 1, .5) == "#ff0000"
     main()

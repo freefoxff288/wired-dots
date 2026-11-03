@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wired Code
+GenericName=Редактор кода
+Comment=Редактор кода в стиле Wired: C++ и Python
+Exec=/home/d3r/.local/bin/wired-code %F
+Icon=/home/d3r/.local/share/wired-code/icon.svg
+Categories=Development;IDE;TextEditor;
+MimeType=text/plain;text/x-c++src;text/x-c++hdr;text/x-csrc;text/x-chdr;text/x-python;text/x-python3;text/x-cmake;text/markdown;
+Keywords=code;editor;c++;python;ide;
+StartupNotify=false

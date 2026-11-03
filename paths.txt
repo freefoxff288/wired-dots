@@ -84,6 +84,10 @@
 .local/share/applications/wired-term.desktop
 .config/systemd/user/wired-term-drop.service
 .config/systemd/user/wired-term-drop-toggle.service
+.local/share/wired-code
+.local/bin/wired-code
+.local/share/applications/wired-code.desktop
+.local/share/org.kde.syntax-highlighting/themes
 # темы Wired на весь рабочий стол (wired-theme)
 .local/share/wired-themes
 .local/bin/wired-theme
