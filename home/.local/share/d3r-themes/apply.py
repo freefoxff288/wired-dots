@@ -49,7 +49,8 @@ def syntax_theme(t):
     c = lambda dh, s, l: hsl(h + dh, s * k, l)
     st = lambda col, **f: {"text-color": col, "selected-text-color": col, **f}
     fn, bi, sg, nm, pp = c(50, .75, .74), c(-45, .85, .72), c(-100, .5, .7), c(180, .6, .72), c(95, .55, .7)
-    if k == 0: fn, bi, sg, nm, pp = "#e6e6e6", "#ffffff", "#a8a8a8", "#cfcfcf", "#8f8f8f"
+    if k == 0:   # бесцветная тема (INK): свои приглушённые оттенки, иначе код сливается в серое
+        fn, bi, sg, nm, pp = hsl(210, .45, .76), hsl(340, .42, .76), hsl(95, .32, .70), hsl(38, .50, .72), hsl(265, .32, .76)
     styles = {
         "Normal": st(t["text"]), "Keyword": st(t["acc"], bold=True), "ControlFlow": st(t["acc"], bold=True),
         "Function": st(fn), "BuiltIn": st(bi, bold=True), "Variable": st(t["text"]), "Operator": st(t["light"]),
@@ -199,4 +200,7 @@ if __name__ == "__main__":
     assert recolor(rgb("#1b2a66"), psy)[0] > recolor(rgb("#1b2a66"), psy)[2]
     assert len(set(recolor(rgb("#1b2a66"), next(x for x in THEMES if x["id"] == "ink")))) == 1
     assert syntax_theme(psy)["text-styles"]["Keyword"]["text-color"] == psy["acc"] and hsl(0, 1, .5) == "#ff0000"
+    ink_st = syntax_theme(next(x for x in THEMES if x["id"] == "ink"))["text-styles"]   # у INK подсветка не монохромная
+    assert len({ink_st[k]["text-color"] for k in ("Function", "BuiltIn", "String", "DecVal", "Preprocessor")}) == 5
+    assert all(max(rgb(ink_st[k]["text-color"])) - min(rgb(ink_st[k]["text-color"])) > 25 for k in ("Function", "String", "DecVal"))
     main()

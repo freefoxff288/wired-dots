@@ -46,7 +46,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][23][Applets][26][Configuration][General]
-launchers=applications:systemsettings.desktop,preferred://filemanager,applications:org.telegram.desktop.desktop,applications:steam.desktop,applications:kitty.desktop,applications:nvim.desktop,applications:d3r-browser.desktop,applications:d3r-term.desktop
+launchers=applications:systemsettings.desktop,applications:org.telegram.desktop.desktop,applications:steam.desktop,applications:d3r-browser.desktop,applications:d3r-term.desktop,applications:d3r-files.desktop,applications:d3r-code.desktop
 
 [Containments][23][Applets][28]
 activityId=
@@ -213,11 +213,11 @@ DialogWidth=810
 [Containments][43][General]
 changedPositions={"desktop:/org.telegram.desktop.desktop":["3440x1440,1080x1920","1","0"],"desktop:/starship.toml":["3440x1440,1080x1920","0","1"]}
 lastResolution=3440x1440
-positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/org.telegram.desktop.desktop","1","0","desktop:/starship.toml","0","1","desktop:/steam.desktop","0","0"]}
+positions={"1080x1920":["1","10","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"],"3440x1440":["1","31","desktop:/starship.toml","0","1","desktop:/org.telegram.desktop.desktop","1","0","desktop:/steam.desktop","0","0"]}
 sortMode=-1
 
 [Containments][43][Wallpaper][org.d3r.live][General]
-Image=file:///home/d3r/.local/share/d3r-themes/wallpapers/navi.png
+Image=file:///home/d3r/.local/share/d3r-themes/wallpapers/ink.png
 
 [Containments][43][Wallpaper][org.kde.image][General]
 Image=file:///home/d3r/Загрузки/Готическая синяя аниме-меланхолия.png
@@ -241,7 +241,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][44][Wallpaper][org.d3r.live][General]
-Image=file:///home/d3r/.local/share/d3r-themes/wallpapers/navi.png
+Image=file:///home/d3r/.local/share/d3r-themes/wallpapers/ink.png
 
 [Containments][44][Wallpaper][org.kde.image][General]
 Image=file:///usr/share/wallpapers/cachyos-wallpapers/limine-splash.png

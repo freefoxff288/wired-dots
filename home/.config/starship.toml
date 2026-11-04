@@ -6,7 +6,7 @@ $username$hostname$directory$git_branch$git_state$git_status$python$nodejs$rust$
 $line_break$character"""
 right_format = "$cmd_duration$time"
 add_newline = true
-palette = 'navi'
+palette = 'ink'
 
 [palettes.wired]
 accent = '#6898f7'
