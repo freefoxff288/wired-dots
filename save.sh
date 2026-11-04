@@ -8,7 +8,7 @@ grep -vE '^\s*(#|$)' paths.txt | while IFS= read -r p; do
     src="$HOME/$p"
     [ -e "$src" ] || { echo "нет: ~/$p (пропускаю)"; continue; }
     mkdir -p "home/$(dirname "$p")"
-    if [ -d "$src" ]; then rsync -a --delete --exclude '*.bak*' --exclude '*.orig*' --exclude old-units "$src/" "home/$p/"
+    if [ -d "$src" ]; then rsync -a --delete --exclude '*.bak*' --exclude '*.orig*' --exclude old-units --exclude /code.json --exclude /focus.json "$src/" "home/$p/"
     else cp -a "$src" "home/$p"; fi
 done
 
