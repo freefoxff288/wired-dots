@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <defs>
+  <linearGradient id="g" x1="0" y1="6" x2="0" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e6eeff"/><stop offset="1" stop-color="#4f7ff2"/></linearGradient>
+  <radialGradient id="glow" cx="32" cy="32" r="31" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3056e0" stop-opacity="0.55"/><stop offset="1" stop-color="#3056e0" stop-opacity="0"/></radialGradient>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity="0.35"/></pattern>
+  <clipPath id="body"><path d="M6,16 H26 L31,21 H58 V52 H6 Z"/></clipPath>
+ </defs>
+ <rect x="1" y="2" width="62" height="60" rx="14" fill="url(#glow)"/>
+ <!-- задний лист папки -->
+ <path d="M6,12 V50 H58 V18 H31 L26,12 Z" fill="#16215a" stroke="url(#g)" stroke-width="2.4" stroke-linejoin="round"/>
+ <!-- листы внутри -->
+ <path d="M14,16 H44 V30 H14 Z" fill="#050b24" stroke="#6898f7" stroke-width="1.6" opacity="0.8"/>
+ <path d="M18,21 H36 M18,25 H30" stroke="#6898f7" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+ <!-- передняя створка -->
+ <path d="M6,24 H58 V50 H6 Z" fill="#050b24" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+ <g clip-path="url(#body)"><rect x="6" y="24" width="52" height="28" fill="url(#scan)"/></g>
+ <!-- метка-разъём -->
+ <path d="M22,37 H42" stroke="#8eb4fb" stroke-width="3.2" stroke-linecap="round"/>
+ <circle cx="22" cy="37" r="3" fill="#e6eeff"/><circle cx="42" cy="37" r="3" fill="#8eb4fb"/>
+ <!-- провод -->
+ <path d="M2,56 C16,48 24,62 38,54 S54,50 62,55" fill="none" stroke="#8eb4fb" stroke-width="2.4" stroke-linecap="round"/>
+ <circle cx="2" cy="56" r="2.6" fill="#8eb4fb"/><circle cx="62" cy="55" r="2.6" fill="#8eb4fb"/>
+</svg>

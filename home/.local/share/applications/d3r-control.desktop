@@ -3,6 +3,6 @@ Type=Application
 Name=D3R Control
 Comment=настройки рабочего стола D3R: тема, службы, хоткеи
 Exec=/home/d3r/.local/bin/d3r-control 
-Icon=preferences-system
+Icon=/home/d3r/.local/share/d3r-control/icon.svg
 Categories=Settings;
 StartupNotify=false

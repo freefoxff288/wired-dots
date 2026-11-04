@@ -138,6 +138,7 @@ def main():
     # отдельные SVG со своими цветами: значок браузера, значки звука на панели
     for src, dst in [("browser-icon.svg", f"{H}/.local/share/d3r-browser/icon.svg"), ("term-icon.svg", f"{H}/.local/share/d3r-term/icon.svg"),
                      ("code-icon.svg", f"{H}/.local/share/d3r-code/icon.svg")] + \
+            [(f"{a}-icon.svg", f"{H}/.local/share/d3r-{a}/icon.svg") for a in ("files", "control", "study", "tasks")] + \
             [(f"sound/{n}", f"{H}/.local/share/plasma/plasmoids/org.d3r.sound/contents/icons/{n}") for n in os.listdir(f"{D}/templates/svg/sound")]:
         write(dst, sub_hex(tpl("svg/" + src), t))
 
