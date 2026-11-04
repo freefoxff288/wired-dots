@@ -105,3 +105,8 @@
 .local/share/applications/d3r-control.desktop
 .local/share/applications/d3r-study.desktop
 .config/systemd/user/d3r-net-toggle.service
+# диспетчер задач (Ctrl+Shift+Esc)
+.local/share/d3r-tasks
+.local/bin/d3r-tasks
+.local/share/applications/d3r-tasks.desktop
+.config/systemd/user/d3r-tasks.service

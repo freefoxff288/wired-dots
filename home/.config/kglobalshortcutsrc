@@ -42,6 +42,7 @@ D3RMixerToggle=Meta+S,none,D3R Mixer: звук и устройства
 D3RNaviToggle=Alt+Space,none,navi: открыть/закрыть
 D3RNetToggle=Meta+N,none,D3R Net: Wi-Fi\\, VPN\\, Bluetooth
 D3RPlayerToggle=Meta+M,none,D3R Player: открыть/закрыть
+D3RTasks=Ctrl+Esc\tCtrl+Shift+Esc,none,D3R Tasks: диспетчер задач
 D3RTermDrop=F12,none,D3R Term: выпадающий терминал
 Decrease Opacity=none,none,Уменьшить непрозрачность окна на 5%
 Edit Tiles=Meta+T,Meta+T,Включить или выключить редактор мозаики

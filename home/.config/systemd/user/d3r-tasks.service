@@ -1,0 +1,7 @@
+[Unit]
+Description=D3R Tasks — диспетчер задач (Ctrl+Shift+Esc)
+
+[Service]
+ExecStart=%h/.local/bin/d3r-tasks
+# окно закрыли — служба кончилась; то, что запустили из диспетчера (например D3R Files), не трогаем
+KillMode=process

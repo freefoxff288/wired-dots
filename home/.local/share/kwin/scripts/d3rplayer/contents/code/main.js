@@ -8,6 +8,7 @@ registerShortcut("D3RNaviToggle", "navi: открыть/закрыть", "Alt+Sp
 registerShortcut("D3RMixerToggle", "D3R Mixer: звук и устройства", "Meta+S", unit("d3r-mixer-toggle.service"));
 registerShortcut("D3RTermDrop", "D3R Term: выпадающий терминал", "F12", unit("d3r-term-drop-toggle.service"));
 registerShortcut("D3RNetToggle", "D3R Net: Wi-Fi, VPN, Bluetooth", "Meta+N", unit("d3r-net-toggle.service"));
+registerShortcut("D3RTasks", "D3R Tasks: диспетчер задач", "Ctrl+Shift+Esc", unit("d3r-tasks.service"));
 
 // Курсор → d3r-feed (глаз на панели и шлейф курсора): клиенты Wayland не знают, где курсор, а KWin знает.
 // Шлём не чаще ~30 раз в секунду и только если курсор сдвинулся.

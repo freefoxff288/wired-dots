@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=D3R Tasks
+Comment=диспетчер задач: процессы, процессор, память, сеть
+Exec=/home/d3r/.local/bin/d3r-tasks
+Icon=utilities-system-monitor
+Categories=System;Monitor;
+Keywords=task;manager;process;диспетчер;процессы;
+StartupNotify=false

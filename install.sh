@@ -12,7 +12,7 @@ echo "── 2/6 файлы"
 systemctl --user stop plasma-plasmashell 2>/dev/null || true   # иначе Plasma перезапишет свои конфиги при выходе
 rsync -a home/ "$HOME/"
 ln -sfn "$HOME/.local/share/icons/D3R" "$HOME/.icons/D3R" 2>/dev/null || { mkdir -p "$HOME/.icons"; ln -sfn "$HOME/.local/share/icons/D3R" "$HOME/.icons/D3R"; }
-chmod +x "$HOME"/.local/bin/{d3rfetch,pokefetch,clawd,d3r-feed,d3r-player,navi,d3r-saver,d3r-shutdown,d3r-files,d3r-control,d3r-study,d3r-net}
+chmod +x "$HOME"/.local/bin/{d3rfetch,pokefetch,clawd,d3r-feed,d3r-player,navi,d3r-saver,d3r-shutdown,d3r-files,d3r-control,d3r-study,d3r-net,d3r-tasks}
 
 # ключ Syncthing приставки для виджета-карты (не хранится в репозитории)
 cfg="$HOME/.config/d3r-feed/config.json"

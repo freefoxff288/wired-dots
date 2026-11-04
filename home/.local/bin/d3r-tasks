@@ -1,0 +1,4 @@
+#!/bin/sh
+# D3R Tasks — диспетчер задач (Ctrl+Shift+Esc). Интерфейс — общая библиотека ~/.local/share/d3r-ui
+export QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1
+exec /usr/lib/qt6/bin/qml "$HOME/.local/share/d3r-tasks/Tasks.qml" -- "$@"
