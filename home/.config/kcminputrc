@@ -7,4 +7,5 @@ PointerAcceleration=0.000
 PointerAccelerationProfile=1
 
 [Mouse]
-cursorTheme=D3R
+cursorSize=20
+cursorTheme=Bibata-Modern-Ice

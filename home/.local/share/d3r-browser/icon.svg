@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
- <defs>
-  <linearGradient id="g" x1="0" y1="6" x2="0" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e6eeff"/><stop offset="1" stop-color="#4f7ff2"/></linearGradient>
-  <radialGradient id="glow" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3056e0" stop-opacity="0.55"/><stop offset="1" stop-color="#3056e0" stop-opacity="0"/></radialGradient>
- </defs>
- <circle cx="32" cy="32" r="30" fill="url(#glow)"/>
- <circle cx="32" cy="32" r="24" fill="#050b24" stroke="url(#g)" stroke-width="3"/>
- <g fill="none" stroke="url(#g)" stroke-width="2" opacity="0.85">
-  <ellipse cx="32" cy="32" rx="10" ry="24"/>
-  <path d="M8,32 H56"/>
-  <path d="M12,20 Q32,26 52,20"/><path d="M12,44 Q32,38 52,44"/>
+ <defs><radialGradient id="glow" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3056e0" stop-opacity="0.30"/><stop offset="1" stop-color="#3056e0" stop-opacity="0"/></radialGradient></defs>
+ <rect x="2" y="2" width="60" height="60" rx="14" fill="#050b24" stroke="#16215a" stroke-width="1.5"/>
+ <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#glow)"/>
+ <!-- скобки логотипа -->
+ <g fill="none" stroke="#6898f7" stroke-width="4" stroke-linejoin="round">
+  <path d="M16,12 H13.5 Q10.5,12 10.5,15 V27.5 Q10.5,30.5 7,32 Q10.5,33.5 10.5,36.5 V49 Q10.5,52 13.5,52 H16"/>
+  <path d="M48,12 H50.5 Q53.5,12 53.5,15 V27.5 Q53.5,30.5 57,32 Q53.5,33.5 53.5,36.5 V49 Q53.5,52 50.5,52 H48"/>
  </g>
- <path d="M4,50 C18,40 26,58 40,46 S56,40 62,46" fill="none" stroke="#8eb4fb" stroke-width="2.4" stroke-linecap="round"/>
- <circle cx="4" cy="50" r="2.6" fill="#8eb4fb"/><circle cx="62" cy="46" r="2.6" fill="#8eb4fb"/>
+ <circle cx="32" cy="32" r="12" fill="none" stroke="#dce6ff" stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="square"/><ellipse cx="32" cy="32" rx="5" ry="12" fill="none" stroke="#6898f7" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square"/><path d="M20.5,32 H43.5" fill="none" stroke="#6898f7" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square"/>
 </svg>
