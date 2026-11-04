@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=D3R
+Comment=Пиксельные курсоры в палитре D3R
+Inherits=breeze_cursors

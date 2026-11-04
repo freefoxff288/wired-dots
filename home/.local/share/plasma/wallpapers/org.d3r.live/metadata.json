@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Description": "Обои с живыми помехами: зерно, развёртка, мигание ярких деталей и редкий глитч",
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "org.d3r.live",
+        "License": "GPL",
+        "Name": "D3R Live"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

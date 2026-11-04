@@ -1,3 +1,0 @@
-#!/bin/sh
-# Wired Browser (QtWebEngine = Chromium). wired-browser [адрес]
-QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1 exec /usr/lib/qt6/bin/qml "$HOME/.local/share/wired-browser/browser.qml" -- "$@"

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=D3R Term
+GenericName=Терминал
+Comment=Терминал в стиле D3R
+Exec=/home/d3r/.local/bin/d3r-term
+Icon=/home/d3r/.local/share/d3r-term/icon.svg
+Categories=System;TerminalEmulator;
+Keywords=terminal;shell;console;
+StartupNotify=false

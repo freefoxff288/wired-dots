@@ -1,0 +1,14 @@
+[Unit]
+Description=D3R shell: navi, mixer, player, net в одном фоновом процессе
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Environment=QML_XHR_ALLOW_FILE_READ=1
+ExecStartPre=/bin/sh -c 'for n in navi mixer player net; do echo 0 > %t/d3r-$n.bell; done'
+ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/d3r-shell/shell.qml -- %t
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=graphical-session.target

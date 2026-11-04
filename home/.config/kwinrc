@@ -24,10 +24,10 @@ shakecursorEnabled=false
 sheetEnabled=true
 slidingnotificationsEnabled=false
 squashEnabled=false
-wiredglitchEnabled=true
-wiredminimizeEnabled=true
-wirednotifyEnabled=true
-wiredplayerEnabled=true
+d3rglitchEnabled=true
+d3rminimizeEnabled=true
+d3rnotifyEnabled=true
+d3rplayerEnabled=true
 wobblywindowsEnabled=true
 
 [Tiling][0111e3a9-5552-4ea0-85a7-78b96e94bda4][4f988e71-b8f6-4d27-bc4c-ca8eb8700576]

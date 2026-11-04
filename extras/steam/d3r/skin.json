@@ -1,0 +1,10 @@
+{
+  "name": "D3R",
+  "description": "Present day, present time. Ночная сине-кобальтовая палитра Serial Experiments Lain.",
+  "author": "d3r",
+  "version": "1.0.0",
+  "UseDefaultPatches": false,
+  "Patches": [
+    { "MatchRegexString": "^(?!https?://).*$", "TargetCss": "d3r.css", "TargetJs": "d3r.js" }
+  ]
+}

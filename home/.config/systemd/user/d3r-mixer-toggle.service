@@ -1,0 +1,5 @@
+[Unit]
+Description=Показать/спрятать D3R Mixer
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'date +%%s%%N > %t/d3r-mixer.bell'

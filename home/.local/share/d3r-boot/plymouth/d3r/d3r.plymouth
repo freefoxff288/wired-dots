@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=D3R
+Description=NAVI boot log in the Wired palette
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/d3r
+ScriptFile=/usr/share/plymouth/themes/d3r/d3r.script

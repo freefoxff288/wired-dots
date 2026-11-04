@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "d3r"
+            }
+        ],
+        "Description": "Экран блокировки в стиле D3R (только lockscreen; рабочий стол использует org.kde.plasma.desktop)",
+        "Id": "org.d3r.lock",
+        "License": "GPL-2.0-or-later",
+        "Name": "D3R lockscreen",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

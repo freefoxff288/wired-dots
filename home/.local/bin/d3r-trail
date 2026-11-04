@@ -1,0 +1,8 @@
+#!/bin/sh
+# Шлейф курсора: d3r-trail on | off | test
+case "${1:-}" in
+    on)   systemctl --user enable --now d3r-trail.service && echo "шлейф включён" ;;
+    off)  systemctl --user disable --now d3r-trail.service && echo "шлейф выключен" ;;
+    test) exec /usr/lib/qt6/bin/qml "$HOME/.local/share/d3r-trail/trail.qml" -- --test ;;
+    *)    echo "использование: d3r-trail on | off | test"; exit 1 ;;
+esac

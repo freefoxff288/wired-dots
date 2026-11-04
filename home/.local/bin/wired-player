@@ -1,3 +1,0 @@
-#!/bin/sh
-# Wired Player: открыть/закрыть всплывающий плеер (то же, что Meta+M)
-exec systemctl --user start wired-player-toggle.service

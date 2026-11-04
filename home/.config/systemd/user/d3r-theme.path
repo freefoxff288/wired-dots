@@ -1,0 +1,9 @@
+[Unit]
+Description=Тема D3R: следить за ~/.config/d3r-theme
+
+[Path]
+PathModified=%h/.config/d3r-theme
+Unit=d3r-theme.service
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Description": "Meta+M — D3R Player, Alt+Space — navi; курсор → d3r-feed",
+        "Id": "d3rplayer",
+        "License": "GPL",
+        "Name": "D3R: хоткеи"
+    },
+    "X-Plasma-API": "javascript"
+}

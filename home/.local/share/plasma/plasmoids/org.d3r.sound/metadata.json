@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Category": "Multimedia",
+        "Description": "Значок звука: клик — D3R Mixer, колесо — громкость, средняя кнопка — тишина",
+        "Icon": "audio-volume-high",
+        "Id": "org.d3r.sound",
+        "License": "GPL",
+        "Name": "D3R: звук"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

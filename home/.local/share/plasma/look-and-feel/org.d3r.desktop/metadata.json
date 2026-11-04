@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Description": "Заставка загрузки в стиле D3R (остальное — из Breeze)",
+        "Id": "org.d3r.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "D3R",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,6 @@
+[Unit]
+Description=Показать/спрятать выпадающий D3R Term
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'date +%%s%%N > %t/d3r-term-drop.bell'

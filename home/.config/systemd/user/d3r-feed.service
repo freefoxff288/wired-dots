@@ -1,0 +1,11 @@
+[Unit]
+Description=Источник данных для виджетов D3R (звук, Syncthing)
+After=pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.local/bin/d3r-feed
+Restart=on-failure
+Nice=10
+
+[Install]
+WantedBy=default.target

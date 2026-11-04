@@ -1,0 +1,11 @@
+singleton Theme Theme.qml
+Btn Btn.qml
+HeadBtn HeadBtn.qml
+Field Field.qml
+Toggle Toggle.qml
+Chips Chips.qml
+Stepper Stepper.qml
+Slider Slider.qml
+Pop Pop.qml
+Label Label.qml
+AppWindow AppWindow.qml

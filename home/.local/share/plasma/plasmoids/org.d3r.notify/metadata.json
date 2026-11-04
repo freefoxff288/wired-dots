@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Category": "System Information",
+        "Description": "Центр уведомлений D3R: история, действия, «не беспокоить»",
+        "Icon": "notifications",
+        "Id": "org.d3r.notify",
+        "License": "GPL",
+        "Name": "D3R: уведомления"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

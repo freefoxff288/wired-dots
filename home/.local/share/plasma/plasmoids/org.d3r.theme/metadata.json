@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Category": "Appearance",
+        "Description": "Тема D3R на весь рабочий стол: клик — выбор с превью обоев, колесо — следующая/предыдущая",
+        "Icon": "preferences-desktop-color",
+        "Id": "org.d3r.theme",
+        "License": "GPL",
+        "Name": "D3R: тема"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

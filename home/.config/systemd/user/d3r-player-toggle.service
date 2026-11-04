@@ -1,0 +1,5 @@
+[Unit]
+Description=Показать/спрятать D3R Player
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'date +%%s%%N > %t/d3r-player.bell'

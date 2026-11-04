@@ -111,5 +111,5 @@ eval "$(starship init zsh)"
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# Приветствие в стиле Wired при запуске терминала (покемоны — командой pokefetch)
-[[ -o interactive && -z $SSH_CONNECTION ]] && wiredfetch
+# Приветствие в стиле D3R при запуске терминала (покемоны — командой pokefetch)
+[[ -o interactive && -z $SSH_CONNECTION ]] && d3rfetch

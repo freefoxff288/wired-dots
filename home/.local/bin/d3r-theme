@@ -1,0 +1,14 @@
+#!/bin/sh
+# Тема D3R на весь рабочий стол: обои, цвета Plasma, виджеты, navi, плеер, терминалы, браузер, starship, fetch.
+#   d3r-theme          — список тем, текущая отмечена
+#   d3r-theme <тема>   — переключить (wired, psyche, navi, nana, ink); next — следующая
+# Пишет id в ~/.config/d3r-theme, остальное делает служба d3r-theme.path → apply.py.
+D="$HOME/.local/share/d3r-themes"; F="$HOME/.config/d3r-theme"
+ids=$(grep -o '"id": "[a-z]*"' "$D/themes.js" | cut -d'"' -f4)
+cur=$(cat "$F" 2>/dev/null || echo wired)
+case $1 in
+  "") for i in $ids; do [ "$i" = "$cur" ] && echo "› $i" || echo "  $i"; done ;;
+  next) n=$(printf '%s\n' $ids $ids | grep -A1 -x "$cur" | sed -n 2p); echo "${n:-wired}" > "$F"; echo "${n:-wired}" ;;
+  *) printf '%s\n' $ids | grep -qx "$1" || { echo "нет темы «$1». есть: $(echo $ids)" >&2; exit 1; }
+     echo "$1" > "$F" ;;
+esac

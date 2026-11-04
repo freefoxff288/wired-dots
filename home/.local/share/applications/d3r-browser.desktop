@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=D3R Browser
+GenericName=Веб-браузер
+Comment=Браузер на Chromium в стиле D3R
+Exec=/home/d3r/.local/bin/d3r-browser %u
+Icon=/home/d3r/.local/share/d3r-browser/icon.svg
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=false

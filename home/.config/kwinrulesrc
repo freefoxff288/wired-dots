@@ -18,11 +18,11 @@ wmclass=konsole org.kde.konsole
 wmclasscomplete=true
 wmclassmatch=1
 
-[wired-browser-icon]
-Description=Wired Browser: значок
-desktopfile=wired-browser
+[d3r-browser-icon]
+Description=D3R Browser: значок
+desktopfile=d3r-browser
 desktopfilerule=2
-title=.*Wired$
+title=.*D3R$
 titlematch=3
 wmclass=org.qt-project.qml
 wmclassmatch=1
@@ -36,23 +36,23 @@ titlematch=3
 wmclass=org.qt-project.qml
 wmclassmatch=1
 
-[wired-term-icon]
-Description=Wired Term: значок
-desktopfile=wired-term
+[d3r-term-icon]
+Description=D3R Term: значок
+desktopfile=d3r-term
 desktopfilerule=2
-title=Wired Term$
+title=D3R Term$
 titlematch=3
 wmclass=org.qt-project.qml
 wmclassmatch=1
 
-[wired-code-icon]
-Description=Wired Code: значок
-desktopfile=wired-code
+[d3r-code-icon]
+Description=D3R Code: значок
+desktopfile=d3r-code
 desktopfilerule=2
-title=Wired Code$
+title=D3R Code$
 titlematch=3
 wmclass=org.qt-project.qml
 wmclassmatch=1
 
 [General]
-Order=7da6f8cd-0a03-40bc-8660-31a8af7ddf46,99b304b4-8bd8-494d-aa13-34d0f6fc988a,wired-browser-icon,pokeball-icon,wired-term-icon,wired-code-icon
+Order=7da6f8cd-0a03-40bc-8660-31a8af7ddf46,99b304b4-8bd8-494d-aa13-34d0f6fc988a,d3r-browser-icon,pokeball-icon,d3r-term-icon,d3r-code-icon

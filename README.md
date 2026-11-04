@@ -1,10 +1,10 @@
-# Wired — present day, present time
+# D3R — present day, present time
 
 Тема рабочего стола в стиле *Serial Experiments Lain* для CachyOS + KDE Plasma 6 (Wayland).
 
 **Что внутри:** цветовая схема и GTK, экран блокировки и заставка загрузки Plasma, виджеты (часы, мониторинг, wires, карта сети, лог, осциллограф),
-иконки Wired Icons (char-white в градиенте палитры + свои для Claude и Obsidian), живые обои Wired Live (шейдер: зерно, развёртка, мигание проводов, глитч), звуковая тема wired, Wired-уведомления (эффект KWin), фон меню Limine со стеклянной панелью, эффекты KWin (глитч открытия/закрытия, сворачивание), курсор, Plymouth + Limine, терминал (starship, kitty, Konsole, `wiredfetch`/`pokefetch` с анимированными логотипами),
-Clawd на панели, всплывающий плеер Wired Player (Meta+M), лаунчер navi (Alt+Space), скринсейвер через 5 минут бездействия (`wired-saver on|off|test`), эффект «выключение ЭЛТ» со звуком перед выключением ПК и экран выключения в Plymouth, темы для YouTube в Firefox, Steam (Millennium) и Telegram.
+иконки D3R Icons (char-white в градиенте палитры + свои для Claude и Obsidian), живые обои D3R Live (шейдер: зерно, развёртка, мигание проводов, глитч), звуковая тема d3r, D3R-уведомления (эффект KWin), фон меню Limine со стеклянной панелью, эффекты KWin (глитч открытия/закрытия, сворачивание), курсор, Plymouth + Limine, терминал (starship, kitty, Konsole, `d3rfetch`/`pokefetch` с анимированными логотипами),
+Clawd на панели, всплывающий плеер D3R Player (Meta+M), лаунчер navi (Alt+Space), D3R Mixer (Meta+S) и D3R Net — Wi-Fi, VPN, Bluetooth (Meta+N): все всплывающие окна живут в одном фоновом процессе `d3r-shell`; приложения на общей библиотеке интерфейса `d3r-ui` — D3R Files (файлы), D3R Control (тема, службы, хоткеи) и D3R Study (заметки, помидоро, часы кода); скринсейвер через 5 минут бездействия (`d3r-saver on|off|test`), эффект «выключение ЭЛТ» со звуком перед выключением ПК и экран выключения в Plymouth, темы для YouTube в Firefox, Steam (Millennium) и Telegram.
 
 ## Восстановление после переустановки
 
@@ -23,11 +23,11 @@ cd ~/wired-dots && git add -A && git commit -m "обновление" && git pus
 Список сохраняемого — `paths.txt`. Добавил что-то новое в систему — допиши путь туда.
 
 ## Не хранится (специально)
-- API-ключ Syncthing приставки (`~/.config/wired-feed/config.json`) — `install.sh` спросит его.
+- API-ключ Syncthing приставки (`~/.config/d3r-feed/config.json`) — `install.sh` спросит его.
 - Ключи и связки устройств Syncthing — устройства связываются заново.
 
 ## Откат отдельных частей
-- загрузка: `pkexec ~/.local/share/wired-boot/rollback.sh`
+- загрузка: `pkexec ~/.local/share/d3r-boot/rollback.sh`
 - Clawd: `clawd off`
-- экран блокировки: удалить `~/.config/systemd/user/plasma-kwin_wayland.service.d/wired-lockscreen.conf`, перелогиниться
+- экран блокировки: удалить `~/.config/systemd/user/plasma-kwin_wayland.service.d/d3r-lockscreen.conf`, перелогиниться
 - эффекты KWin: Параметры → Эффекты рабочего стола

@@ -1,6 +1,0 @@
-[Unit]
-Description=Тема Wired: применить ко всему рабочему столу
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/python3 %h/.local/share/wired-themes/apply.py

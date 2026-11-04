@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=D3R Study
+Comment=заметки, помидоро и часы кода
+Exec=/home/d3r/.local/bin/d3r-study 
+Icon=accessories-text-editor
+Categories=Office;Education;
+StartupNotify=false

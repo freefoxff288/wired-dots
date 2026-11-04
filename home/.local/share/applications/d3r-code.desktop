@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=D3R Code
+GenericName=Редактор кода
+GenericName[en]=Code Editor
+Comment=Редактор кода в стиле D3R: C++ и Python
+Comment[en]=D3R-styled code editor for C++ and Python
+Exec=/home/d3r/.local/bin/d3r-code %F
+Icon=/home/d3r/.local/share/d3r-code/icon.svg
+Categories=Development;IDE;TextEditor;
+MimeType=text/plain;text/x-c++src;text/x-c++hdr;text/x-csrc;text/x-chdr;text/x-python;text/x-python3;text/x-cmake;text/markdown;
+Keywords=code;editor;c++;python;ide;
+StartupNotify=false

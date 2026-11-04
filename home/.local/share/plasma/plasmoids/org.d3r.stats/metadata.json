@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "d3r"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Мониторинг системы в стиле D3R",
+        "FormFactors": [
+            "desktop"
+        ],
+        "Icon": "utilities-system-monitor",
+        "Id": "org.d3r.stats",
+        "License": "GPL",
+        "Name": "D3R: статистика",
+        "Version": "1.0"
+    }
+}

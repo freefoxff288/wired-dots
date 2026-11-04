@@ -1,4 +1,4 @@
-/* YouTube в палитре Wired (обои/тема Plasma). Действует только на youtube.com.
+/* YouTube в палитре D3R (обои/тема Plasma). Действует только на youtube.com.
    Глубина по слоям: шапка/меню (темнее) → страница → карточки → кнопки/чипы (светлее). */
 @-moz-document domain("youtube.com") {
   html, html[dark], html[darker-dark-theme] {

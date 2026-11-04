@@ -1,3 +1,3 @@
 #!/bin/sh
 # navi: показать/спрятать лаунчер (то же, что Alt+Space)
-exec systemctl --user start wired-navi-toggle.service
+exec systemctl --user start d3r-navi-toggle.service

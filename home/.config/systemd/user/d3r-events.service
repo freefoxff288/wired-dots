@@ -1,0 +1,11 @@
+[Unit]
+Description=D3R: события (вход, скриншот, новые устройства)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/d3r-events
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Тема D3R: применить ко всему рабочему столу
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/d3r-themes/apply.py

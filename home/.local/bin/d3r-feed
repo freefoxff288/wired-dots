@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Фоновый источник данных для виджетов D3R (только 127.0.0.1:47811).
+/scope — форма звуковой волны с монитора звуковой карты (parec), /net — связи Syncthing ПК ↔ приставка ↔ телефон,
+/cursor — положение курсора (его присылает KWin-скрипт d3rcursor по D-Bus: org.d3r.Feed /cursor Set(x, y))."""
+import json, re, subprocess, threading, time, urllib.request, array, os
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+
+RATE, POINTS = 22050, 120
+ring = array.array("h", bytes(2 * 4096)); lock = threading.Lock()
+
+def audio():
+    while True:  # parec может отвалиться (смена устройства) — перезапускаем
+        p = subprocess.Popen(["parec", "-d", "@DEFAULT_MONITOR@", "--format=s16le", "--channels=1",
+                              f"--rate={RATE}", "--latency-msec=15"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        while chunk := p.stdout.read(1024):
+            a = array.array("h", chunk[: len(chunk) // 2 * 2])
+            with lock:
+                ring[: len(ring) - len(a)] = ring[len(a):]; ring[len(ring) - len(a):] = a
+        p.wait(); time.sleep(2)
+
+def scope():
+    with lock: s = ring[-POINTS * 4:]
+    # ищем переход через ноль снизу вверх — волна стоит на месте, как на настоящем осциллографе
+    start = next((i for i in range(1, len(s) - POINTS * 2) if s[i - 1] < 0 <= s[i]), 0)
+    w = [round(s[start + i * 2] / 32768, 3) for i in range(POINTS)]
+    rms = (sum(x * x for x in w) / len(w)) ** 0.5
+    return {"w": w, "rms": round(rms, 4)}
+
+def api(url, key, path):
+    req = urllib.request.Request(url + path, headers={"X-API-Key": key})
+    with urllib.request.urlopen(req, timeout=2) as r: return json.load(r)
+
+def st_local():
+    xml = open(os.path.expanduser("~/.local/state/syncthing/config.xml")).read()
+    return "http://127.0.0.1:8384", re.search(r"<apikey>([^<]+)", xml)[1]
+
+net = {"nodes": {}, "links": []}
+def poll_net():
+    global net
+    cfg = json.load(open(os.path.expanduser("~/.config/d3r-feed/config.json")))
+    prev = {}
+    while True:
+        nodes, links = {}, []
+        for who in ("pc", "box"):
+            try:
+                url, key = st_local() if who == "pc" else (cfg["box_url"], cfg["box_key"])
+                me = api(url, key, "/rest/system/status")["myID"]
+                names = {d["deviceID"]: d["name"] for d in api(url, key, "/rest/config/devices")}
+                nodes[me] = {"name": names.get(me, who), "self": who, "up": True}
+                for dev, c in api(url, key, "/rest/system/connections")["connections"].items():
+                    pair = tuple(sorted((me, dev)))
+                    if any(l["pair"] == pair for l in links): continue
+                    tot = c["inBytesTotal"] + c["outBytesTotal"]
+                    rate = max(0, tot - prev.get(pair, tot)); prev[pair] = tot
+                    nodes.setdefault(dev, {"name": names.get(dev, dev[:7]), "up": c["connected"]})
+                    nodes[dev]["up"] = nodes[dev]["up"] or c["connected"]
+                    links.append({"pair": pair, "up": c["connected"], "rate": rate})
+            except Exception:
+                pass
+        net = {"nodes": nodes, "links": [{"a": l["pair"][0], "b": l["pair"][1], "up": l["up"], "rate": l["rate"]} for l in links]}
+        time.sleep(1)
+
+cursor = {"x": 0, "y": 0, "t": 0.0}
+def cursor_bus():
+    # KWin-скрипты не умеют ничего, кроме D-Bus, поэтому принимаем координаты здесь
+    import gi; gi.require_version("Gio", "2.0")
+    from gi.repository import Gio, GLib
+    iface = Gio.DBusNodeInfo.new_for_xml(
+        "<node><interface name='org.d3r.Feed'><method name='Set'><arg type='i' direction='in'/>"
+        "<arg type='i' direction='in'/></method></interface></node>").interfaces[0]
+    def call(conn, sender, path, iname, method, params, inv):
+        cursor["x"], cursor["y"] = params.unpack(); cursor["t"] = time.time()
+        inv.return_value(None)
+    Gio.bus_own_name(Gio.BusType.SESSION, "org.d3r.Feed", Gio.BusNameOwnerFlags.NONE,
+                     lambda conn, name: conn.register_object("/cursor", iface, call, None, None), None, None)
+    GLib.MainLoop().run()
+
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = json.dumps(scope() if self.path == "/scope" else net if self.path == "/net"
+                          else cursor if self.path == "/cursor" else {}).encode()
+        self.send_response(200); self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+    def log_message(self, *a): pass
+
+if __name__ == "__main__":
+    threading.Thread(target=audio, daemon=True).start()
+    threading.Thread(target=poll_net, daemon=True).start()
+    threading.Thread(target=cursor_bus, daemon=True).start()
+    ThreadingHTTPServer(("127.0.0.1", 47811), H).serve_forever()

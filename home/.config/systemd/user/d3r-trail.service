@@ -1,0 +1,11 @@
+[Unit]
+Description=D3R: шлейф курсора
+PartOf=graphical-session.target
+After=graphical-session.target d3r-feed.service
+
+[Service]
+ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/d3r-trail/trail.qml
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

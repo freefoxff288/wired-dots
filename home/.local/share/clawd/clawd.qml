@@ -45,7 +45,7 @@ Window {
     readonly property var phrases: [
         "✻ Thinking…", "✻ Clauding…", "✻ Pondering…", "Present day. Present time.",
         "привет, d3r!", "let's all love Lain", "компилирую мысли…", "files synced ✓",
-        "ctrl+c? не сегодня", "я просто маленький краб", "connected to the Wired_", "✻ Percolating…"
+        "ctrl+c? не сегодня", "я просто маленький краб", "connected to the D3R_", "✻ Percolating…"
     ]
 
     function setMode(m, ticks) { mode = m; modeTicks = ticks; }

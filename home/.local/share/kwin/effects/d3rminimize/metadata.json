@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "d3r" }],
+        "Category": "Appearance",
+        "Description": "Сворачивание — схлопывание в светящуюся полоску и улёт в панель, разворачивание — обратно с помехой",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-squash",
+        "Id": "d3rminimize",
+        "License": "GPL",
+        "Name": "D3R: сворачивание окон"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

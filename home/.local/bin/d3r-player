@@ -1,0 +1,3 @@
+#!/bin/sh
+# D3R Player: открыть/закрыть всплывающий плеер (то же, что Meta+M)
+exec systemctl --user start d3r-player-toggle.service

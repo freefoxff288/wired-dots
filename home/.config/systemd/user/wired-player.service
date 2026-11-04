@@ -1,5 +1,0 @@
-[Unit]
-Description=Wired Player popup
-[Service]
-Environment=QML_XHR_ALLOW_FILE_READ=1
-ExecStart=/usr/lib/qt6/bin/qml %h/.local/share/wired-player/player.qml

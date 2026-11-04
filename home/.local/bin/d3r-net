@@ -1,0 +1,3 @@
+#!/bin/sh
+# D3R Net: открыть/закрыть Wi-Fi, VPN и Bluetooth (то же, что Meta+N)
+exec systemctl --user start d3r-net-toggle.service

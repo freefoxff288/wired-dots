@@ -1,6 +1,0 @@
-[Unit]
-Description=Показать/спрятать navi
-
-[Service]
-Type=oneshot
-ExecStart=/bin/sh -c 'date +%%s%%N > %t/wired-navi.bell'

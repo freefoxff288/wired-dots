@@ -1,4 +1,4 @@
-/* Wired: интерфейс Firefox в палитре Lain. Отключить — удалить файл и перезапустить Firefox. */
+/* D3R: интерфейс Firefox в палитре Lain. Отключить — удалить файл и перезапустить Firefox. */
 :root {
   --wd-bg: #050b24; --wd-win: #0b1233; --wd-head: #0e1640; --wd-btn: #16215a;
   --wd-text: #c5dafd; --wd-dim: #5f78b8; --wd-acc: #6898f7; --wd-sel: #3056e0;

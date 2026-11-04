@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Приветствие в стиле D3R/NAVI (fastfetch) со случайным анимированным артом. Покемоны — отдельной командой pokefetch.
+cfg=$HOME/.config/fastfetch/d3r.jsonc
+logo=${D3R_LOGO:-$(ls "$HOME"/.config/fastfetch/d3r-logos/*.txt 2>/dev/null | shuf -n1)}
+[[ -n $logo && -t 0 && -t 1 ]] || exec fastfetch -c "$cfg" ${logo:+--logo "$logo"} "$@"
+
+# печатаем статичный кадр через fastfetch, потом ~1.5–2 с анимируем логотип поверх (позиция — относительно курсора)
+# тема D3R (d3r-theme): синие truecolor-цвета → цвета темы (таблицу пишет ~/.local/share/d3r-themes/apply.py)
+declare -A RC=()
+source "$HOME/.local/share/d3r-themes/fetch.sh" 2>/dev/null
+rc() { local s=$1 k; for k in "${!RC[@]}"; do s=${s//"$k"/"${RC[$k]}"}; done; printf '%s' "$s"; }
+out=$(fastfetch --pipe false -c "$cfg" --logo "$logo" "$@")
+printf '%s\n' "$(rc "$out")"
+up=$(wc -l <<<"$out")
+(( up < $(tput lines) )) || exit 0   # вывод уехал за верх экрана — рисовать некуда
+
+R=$'\e[0m'
+C=([1]=$'\e[38;2;142;180;251m' [2]=$'\e[38;2;104;152;247m' [3]=$'\e[38;2;48;86;224m' [4]=$'\e[38;2;217;119;87m') # как logo.color в d3r.jsonc
+O=${C[4]}
+
+# строки логотипа: plain — без меток $N, col — с цветами (цвет в fastfetch переходит на следующую строку)
+mapfile -t raw < "$logo"
+plain=() col=() W=0 cur=1
+for l in "${raw[@]}"; do p=${l//\$[1-4]/}; (( ${#p} > W )) && W=${#p}; plain+=("$p"); done
+for i in "${!raw[@]}"; do
+  l=${raw[i]} s=${C[cur]}
+  for n in 1 2 3 4; do l=${l//\$$n/${C[n]}}; done
+  [[ ${raw[i]} =~ .*\$([1-4]) ]] && cur=${BASH_REMATCH[1]}
+  col+=("$s$l$(printf '%*s' $(( W - ${#plain[i]} )) '')$R")
+done
+H=${#raw[@]}
+
+rows=() sign=""
+d3r_frame() { # общий эффект: сканирующая полоса сверху вниз, потом пара глитч-сдвигов
+  local f=$1 i g
+  rows=("${col[@]}")
+  (( f < 0 )) && return
+  if (( f <= H + 1 )); then
+    (( f < H ))           && rows[f]=$'\e[1;38;2;232;240;255m'"${plain[f]}"$(printf '%*s' $(( W - ${#plain[f]} )) '')"$R"
+    (( f >= 1 && f <= H )) && rows[f-1]=$'\e[38;2;197;218;253m'"${plain[f-1]}"$(printf '%*s' $(( W - ${#plain[f-1]} )) '')"$R"
+  elif (( f <= H + 4 && f != H + 3 )); then
+    g=$(( RANDOM % H )); i=$(( RANDOM % 3 + 1 ))
+    rows[g]=$'\e[38;2;232;96;126m'"$(printf '%*s' $i '')${plain[g]:0:W-i}"$(printf '%*s' $(( W - i - ${#plain[g]} > 0 ? W - i - ${#plain[g]} : 0 )) '')"$R"
+  fi
+}
+claude_frame() { # Clawd: танцует, моргает, машет; спиннер и блик как в Claude Code
+  local f=$1 eyes="    ██  ████████  ██  " closed="    ████████████████  " sq="    ██▀▀████████▀▀██  "
+  local top="    ████████████████  " arm="  ████████████████████" mid="    ████████████████  "
+  local leg="    ██  ██    ██  ██  " hop="    ▀▀  ▀▀    ▀▀  ▀▀  "
+  local e1=$eyes e2=$eyes a1=$arm a2=$arm l2=$leg
+  (( f == 9 || f == 10 )) && { e1=$closed; e2=$sq; }
+  (( f >= 13 && f <= 18 && f % 2 )) && { e2="    ██  ████████  ████"; a2="  ██████████████████  "; }
+  (( f >= 0 && f < 8 && f % 4 >= 2 )) && l2=$hop
+  rows=()
+  for l in "$top" "$e1" "$e2" "$a1" "$a2" "$mid" "$leg" "$l2"; do rows+=("$O$l$R"); done
+  local spin="·✢✳✶✻✽✻✶✳✢" name="Claude Code" p=$(( f - 3 )) t="" j c
+  for (( j = 0; j < ${#name}; j++ )); do
+    (( j == p )) && c="232;240;255" || { (( j == p - 1 || j == p + 1 )) && c="197;218;253" || c="142;180;251"; }
+    t+=$'\e[1;38;2;'"$c"m${name:j:1}
+  done
+  (( f < 0 )) && spin="✻" || spin=${spin:f%${#spin}:1}
+  rows+=("" "   $O$spin $t$R")
+}
+if [[ $logo == */claude-code.txt ]]; then frame=claude_frame frames=22 delay=0.09
+else frame=d3r_frame frames=$(( H + 6 )) delay=0.06; fi
+
+draw() {
+  local i out=$'\e7'
+  for i in "${!rows[@]}"; do [[ -n ${rows[i]} ]] && out+=$'\e8\e['$(( up - 1 - i ))$'A\e[3G'"${rows[i]}"; done
+  printf '%s' "$(rc "$out")"$'\e8'
+}
+old=$(stty -g); stty -echo                 # нажатия не теряются: копятся в буфере и достанутся шеллу
+trap '$frame -1; draw; printf "\e[?25h"; stty "$old"' EXIT
+trap 'exit' INT TERM
+printf '\e[?25l'
+for (( n = 0; n < frames; n++ )); do $frame $n; draw; sleep $delay; done
