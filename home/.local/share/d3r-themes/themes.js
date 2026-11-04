@@ -2,7 +2,7 @@
 // Темы D3R — одна на весь рабочий стол. Читают: D3R Term, D3R Browser (импортом), apply.py (как JSON).
 // hue/sat — во что перекрашивать остальные синие оттенки D3R (виджеты, Plasma, kitty…). wall — файл в wallpapers/.
 var list = [
- {"id": "wired",  "name": "WIRED",  "scheme": "Wired",  "hue": 225, "sat": 1.0,  "wall": "wired.png",
+ {"id": "wired",  "name": "WIRED",  "scheme": "Wired",  "hue": 225, "sat": 1.0,  "wall": "wired-d3r.png",
   "bg": "#050b24", "panel": "#0b1233", "head": "#0e1640", "btn": "#16215a", "text": "#dce6ff", "dim": "#5f78b8", "acc": "#6898f7", "light": "#8eb4fb", "sel": "#3056e0"},
  {"id": "psyche", "name": "PSYCHE", "scheme": "Psyche", "hue": 358, "sat": 1.0,  "wall": "psyche.png",
   "bg": "#120203", "panel": "#1d0405", "head": "#280709", "btn": "#400b0e", "text": "#ffe1e1", "dim": "#b25c60", "acc": "#e13c42", "light": "#ff8e92", "sel": "#961214"},

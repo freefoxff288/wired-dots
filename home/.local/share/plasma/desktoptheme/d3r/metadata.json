@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Description": "D3R: Breeze с прозрачной панелью задач (остальное берётся из темы default)",
+        "Id": "d3r",
+        "Name": "D3R",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

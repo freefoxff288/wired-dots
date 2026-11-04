@@ -7,6 +7,7 @@
 .config/kscreenlockerrc
 .config/kcminputrc
 .config/plasmarc
+.config/plasmashellrc
 .config/plasma-org.kde.plasma.desktop-appletsrc
 .local/share/color-schemes/D3R.colors
 .local/share/plasma/plasmoids
@@ -16,6 +17,7 @@
 .local/share/kwin/effects/d3rminimize
 .local/share/kwin/effects/d3rnotify
 .local/share/plasma/wallpapers/org.d3r.live
+.local/share/plasma/desktoptheme/d3r
 .local/share/kwin/scripts/d3rplayer
 .local/share/icons/D3R
 # иконки приложений: сборщик + свои рисунки (сама тема собирается из char-white)
