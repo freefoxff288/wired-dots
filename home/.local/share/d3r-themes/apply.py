@@ -45,21 +45,19 @@ def hsl(h, s, l): return hx(tuple(round(v * 255) for v in colorsys.hls_to_rgb((h
 def syntax_theme(t):
     """Тема подсветки кода (KSyntaxHighlighting) для D3R Code: оттенки — повороты от цвета темы, чтобы
     ключевые слова, функции, строки и числа различались, но оставались в палитре."""
-    h, k = t["hue"], t["sat"]
-    c = lambda dh, s, l: hsl(h + dh, s * k, l)
+    # палитра как в Visual Studio (тёмная): у каждой роли свой цвет; фон, выделение и поля — от темы рабочего стола
+    kw, flow, fn, var, typ, sg, nm, mac, pp, com, op, esc = ("#569cd6", "#d8a0df", "#dcdcaa", "#9cdcfe", "#4ec9b0", "#d69d85",
+                                                          "#b5cea8", "#beb7ff", "#9b9b9b", "#57a64a", "#b4b4b4", "#ffd68f")
     st = lambda col, **f: {"text-color": col, "selected-text-color": col, **f}
-    fn, bi, sg, nm, pp = c(50, .75, .74), c(-45, .85, .72), c(-100, .5, .7), c(180, .6, .72), c(95, .55, .7)
-    if k == 0:   # бесцветная тема (INK): свои приглушённые оттенки, иначе код сливается в серое
-        fn, bi, sg, nm, pp = hsl(210, .45, .76), hsl(340, .42, .76), hsl(95, .32, .70), hsl(38, .50, .72), hsl(265, .32, .76)
     styles = {
-        "Normal": st(t["text"]), "Keyword": st(t["acc"], bold=True), "ControlFlow": st(t["acc"], bold=True),
-        "Function": st(fn), "BuiltIn": st(bi, bold=True), "Variable": st(t["text"]), "Operator": st(t["light"]),
-        "DataType": st(t["light"], bold=True), "Extension": st(fn), "Preprocessor": st(pp), "Import": st(pp),
-        "Attribute": st(pp), "String": st(sg), "VerbatimString": st(sg), "SpecialString": st(sg, bold=True),
-        "Char": st(sg), "SpecialChar": st(nm), "DecVal": st(nm), "BaseN": st(nm), "Float": st(nm), "Constant": st(nm, bold=True),
-        "Comment": st(t["dim"], italic=True), "Documentation": st(t["dim"], italic=True), "Annotation": st(t["dim"]),
-        "CommentVar": st(t["light"], italic=True), "RegionMarker": st(t["dim"]), "Information": st(t["light"]),
-        "Warning": st("#e8b85e"), "Alert": st("#e8607e", bold=True), "Error": st("#e8607e", underline=True), "Others": st(t["text"]),
+        "Normal": st("#dcdcdc"), "Keyword": st(kw), "ControlFlow": st(flow),
+        "Function": st(fn), "BuiltIn": st(typ), "Variable": st(var), "Operator": st(op),
+        "DataType": st(kw), "Extension": st(typ), "Preprocessor": st(pp), "Import": st(sg),
+        "Attribute": st(typ), "String": st(sg), "VerbatimString": st(sg), "SpecialString": st(esc),
+        "Char": st(sg), "SpecialChar": st(esc), "DecVal": st(nm), "BaseN": st(nm), "Float": st(nm), "Constant": st(mac),
+        "Comment": st(com, italic=True), "Documentation": st("#608b4e", italic=True), "Annotation": st("#608b4e"),
+        "CommentVar": st("#9cdcfe", italic=True), "RegionMarker": st(pp), "Information": st(var),
+        "Warning": st("#e8b85e"), "Alert": st("#e8607e", bold=True), "Error": st("#e8607e", underline=True), "Others": st(typ),
     }
     ed = {"BackgroundColor": t["bg"], "TextSelection": t["sel"], "CurrentLine": t["panel"], "SearchHighlight": t["btn"],
           "ReplaceHighlight": t["btn"], "BracketMatching": t["btn"], "TabMarker": t["head"], "IndentationLine": t["head"],
@@ -200,8 +198,8 @@ if __name__ == "__main__":
     assert recolor(rgb("#1b2a66"), D3R) == rgb("#1b2a66")
     assert recolor(rgb("#1b2a66"), psy)[0] > recolor(rgb("#1b2a66"), psy)[2]
     assert len(set(recolor(rgb("#1b2a66"), next(x for x in THEMES if x["id"] == "ink")))) == 1
-    assert syntax_theme(psy)["text-styles"]["Keyword"]["text-color"] == psy["acc"] and hsl(0, 1, .5) == "#ff0000"
+    assert syntax_theme(psy)["editor-colors"]["BackgroundColor"] == psy["bg"] and hsl(0, 1, .5) == "#ff0000"
     ink_st = syntax_theme(next(x for x in THEMES if x["id"] == "ink"))["text-styles"]   # у INK подсветка не монохромная
-    assert len({ink_st[k]["text-color"] for k in ("Function", "BuiltIn", "String", "DecVal", "Preprocessor")}) == 5
+    assert len({ink_st[k]["text-color"] for k in ("Keyword", "ControlFlow", "Function", "Variable", "BuiltIn", "String", "DecVal", "Constant", "Comment")}) == 9
     assert all(max(rgb(ink_st[k]["text-color"])) - min(rgb(ink_st[k]["text-color"])) > 25 for k in ("Function", "String", "DecVal"))
     main()

@@ -85,6 +85,7 @@
 .local/bin/d3r-code
 .local/share/applications/d3r-code.desktop
 .local/share/org.kde.syntax-highlighting/themes
+.local/share/org.kde.syntax-highlighting/syntax
 # темы D3R на весь рабочий стол (d3r-theme)
 .local/share/d3r-themes
 .local/bin/d3r-theme
