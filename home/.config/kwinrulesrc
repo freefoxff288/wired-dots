@@ -54,5 +54,41 @@ titlematch=3
 wmclass=org.qt-project.qml
 wmclassmatch=1
 
+[d3r-files-icon]
+Description=D3R Files: значок
+desktopfile=d3r-files
+desktopfilerule=2
+title=D3R Files$
+titlematch=3
+wmclass=org.qt-project.qml
+wmclassmatch=1
+
+[d3r-control-icon]
+Description=D3R Control: значок
+desktopfile=d3r-control
+desktopfilerule=2
+title=D3R Control$
+titlematch=3
+wmclass=org.qt-project.qml
+wmclassmatch=1
+
+[d3r-study-icon]
+Description=D3R Study: значок
+desktopfile=d3r-study
+desktopfilerule=2
+title=D3R Study$
+titlematch=3
+wmclass=org.qt-project.qml
+wmclassmatch=1
+
+[d3r-tasks-icon]
+Description=D3R Tasks: значок
+desktopfile=d3r-tasks
+desktopfilerule=2
+title=D3R Tasks$
+titlematch=3
+wmclass=org.qt-project.qml
+wmclassmatch=1
+
 [General]
-Order=7da6f8cd-0a03-40bc-8660-31a8af7ddf46,99b304b4-8bd8-494d-aa13-34d0f6fc988a,d3r-browser-icon,pokeball-icon,d3r-term-icon,d3r-code-icon
+Order=7da6f8cd-0a03-40bc-8660-31a8af7ddf46,99b304b4-8bd8-494d-aa13-34d0f6fc988a,d3r-browser-icon,pokeball-icon,d3r-term-icon,d3r-code-icon,d3r-files-icon,d3r-control-icon,d3r-study-icon,d3r-tasks-icon
